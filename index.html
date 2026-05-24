@@ -1,0 +1,2247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Renaissance · Ton programme 30 jours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #FAF7F2;
+  --beige: #F0EAE0;
+  --sand: #E2D5C3;
+  --sage: #8FA98C;
+  --sage-light: #C8D8C6;
+  --sage-dark: #5C7A58;
+  --terra: #C4714A;
+  --terra-light: #E8A888;
+  --rose: #D4A5A0;
+  --rose-light: #F0D8D5;
+  --ink: #2D2A26;
+  --ink-soft: #5C5650;
+  --ink-muted: #9C9590;
+  --white: #FFFFFF;
+  --shadow: 0 2px 20px rgba(45,42,38,0.08);
+  --shadow-lg: 0 8px 40px rgba(45,42,38,0.12);
+  --radius: 20px;
+  --radius-sm: 12px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  padding-bottom: 90px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* ── NAV ── */
+.bottom-nav {
+  position: fixed; bottom: 0; left: 0; right: 0;
+  background: var(--white);
+  border-top: 1px solid var(--sand);
+  display: flex; justify-content: space-around;
+  padding: 10px 0 max(10px, env(safe-area-inset-bottom));
+  z-index: 100;
+  box-shadow: 0 -4px 20px rgba(45,42,38,0.06);
+}
+.nav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 3px;
+  cursor: pointer; padding: 4px 10px; border-radius: 12px;
+  transition: all .2s; border: none; background: none; color: var(--ink-muted);
+  font-family: 'DM Sans', sans-serif; font-size: 10px;
+}
+.nav-item.active { color: var(--sage-dark); }
+.nav-item.active .nav-icon { background: var(--sage-light); }
+.nav-icon { font-size: 20px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 10px; transition: all .2s; }
+
+/* ── PAGES ── */
+.page { display: none; padding: 0 0 16px; animation: fadeIn .3s ease; }
+.page.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(6px) } to { opacity:1; transform:none } }
+
+/* ── HEADER ── */
+.page-header {
+  background: linear-gradient(135deg, var(--sage-dark) 0%, var(--sage) 100%);
+  padding: 56px 20px 28px;
+  color: white;
+  position: relative; overflow: hidden;
+}
+.page-header::before {
+  content: ''; position: absolute; top: -40px; right: -40px;
+  width: 180px; height: 180px; border-radius: 50%;
+  background: rgba(255,255,255,0.07);
+}
+.page-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px; font-weight: 300; letter-spacing: .5px;
+}
+.page-header p { font-size: 13px; opacity: .85; margin-top: 4px; }
+.date-badge {
+  display: inline-block; background: rgba(255,255,255,0.15);
+  padding: 4px 12px; border-radius: 20px; font-size: 12px;
+  margin-bottom: 8px; letter-spacing: .5px;
+}
+
+/* ── CARDS ── */
+.card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 20px; margin: 0 16px 12px;
+  box-shadow: var(--shadow);
+}
+.card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px; font-weight: 400; color: var(--ink);
+}
+.card-icon {
+  width: 38px; height: 38px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 18px; flex-shrink: 0;
+}
+.icon-sage { background: var(--sage-light); }
+.icon-terra { background: #F5E8E0; }
+.icon-rose { background: var(--rose-light); }
+.icon-cream { background: var(--beige); }
+
+/* ── SECTION TITLE ── */
+.section-label {
+  font-size: 11px; font-weight: 500; letter-spacing: 1.2px;
+  text-transform: uppercase; color: var(--ink-muted);
+  padding: 20px 20px 8px; 
+}
+
+/* ── TODAY HEADER ── */
+.today-hero {
+  background: linear-gradient(135deg, var(--sage-dark) 0%, #7A9E76 100%);
+  padding: 52px 20px 24px; color: white; position: relative; overflow: hidden;
+}
+.today-hero::after {
+  content: ''; position: absolute; bottom: -30px; right: -20px;
+  width: 140px; height: 140px; border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+}
+.today-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px; font-style: italic; font-weight: 300;
+  line-height: 1.4; margin-bottom: 6px;
+}
+.today-sub { font-size: 13px; opacity: .8; }
+.day-badge {
+  background: rgba(255,255,255,0.2); display: inline-block;
+  padding: 5px 14px; border-radius: 20px; font-size: 12px;
+  font-weight: 500; letter-spacing: .5px; margin-bottom: 12px;
+}
+
+/* ── SEANCE CARD ── */
+.seance-card {
+  background: var(--white); border-radius: var(--radius);
+  padding: 20px; margin: -20px 16px 12px;
+  box-shadow: var(--shadow-lg); position: relative; z-index: 2;
+}
+.seance-meta {
+  display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0 14px;
+}
+.meta-pill {
+  background: var(--beige); padding: 4px 10px; border-radius: 20px;
+  font-size: 12px; color: var(--ink-soft);
+}
+.meta-pill.green { background: var(--sage-light); color: var(--sage-dark); }
+.meta-pill.terra { background: #F5E8E0; color: var(--terra); }
+
+/* ── VERSION BUTTONS ── */
+.version-buttons { display: flex; gap: 8px; margin-bottom: 6px; }
+.btn {
+  flex: 1; padding: 12px 8px; border-radius: var(--radius-sm);
+  border: none; cursor: pointer; font-family: 'DM Sans', sans-serif;
+  font-size: 13px; font-weight: 500; transition: all .2s;
+  text-align: center;
+}
+.btn-primary { background: var(--sage-dark); color: white; }
+.btn-primary:active { background: var(--sage); }
+.btn-secondary { background: var(--beige); color: var(--ink); }
+.btn-secondary:active { background: var(--sand); }
+.btn-soft { background: var(--rose-light); color: var(--terra); }
+.btn-full { width: 100%; margin-top: 8px; }
+.btn-terra { background: var(--terra); color: white; }
+
+/* ── CHECKLIST ── */
+.checklist { display: flex; flex-direction: column; gap: 8px; }
+.check-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 14px; background: var(--cream); border-radius: var(--radius-sm);
+  cursor: pointer; transition: all .2s; user-select: none;
+}
+.check-item.checked { background: var(--sage-light); }
+.check-box {
+  width: 22px; height: 22px; border-radius: 6px; border: 2px solid var(--sand);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: all .2s; font-size: 13px;
+}
+.check-item.checked .check-box {
+  background: var(--sage-dark); border-color: var(--sage-dark); color: white;
+}
+.check-label { font-size: 14px; }
+.check-emoji { font-size: 16px; margin-right: 2px; }
+
+/* ── PROGRESS RING ── */
+.progress-circle { position: relative; display: inline-block; }
+.progress-ring-svg { transform: rotate(-90deg); }
+.progress-ring-circle {
+  transition: stroke-dashoffset 0.6s ease;
+  stroke-linecap: round;
+}
+.progress-center {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  text-align: center;
+}
+.progress-pct { font-size: 22px; font-weight: 600; color: var(--sage-dark); }
+.progress-label { font-size: 10px; color: var(--ink-muted); }
+
+/* ── MINI STATS ROW ── */
+.stats-row { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.stat-box {
+  background: var(--cream); border-radius: var(--radius-sm);
+  padding: 12px 8px; text-align: center;
+}
+.stat-val { font-size: 20px; font-weight: 600; color: var(--ink); }
+.stat-unit { font-size: 10px; color: var(--ink-muted); }
+.stat-lbl { font-size: 11px; color: var(--ink-soft); margin-top: 2px; }
+
+/* ── PROGRAM PHASES ── */
+.phase-card {
+  border-radius: var(--radius); margin: 0 16px 12px; overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.phase-header {
+  padding: 18px 20px 14px; color: white;
+}
+.phase-1 .phase-header { background: linear-gradient(135deg, var(--sage-dark), var(--sage)); }
+.phase-2 .phase-header { background: linear-gradient(135deg, #7A7060, #A0907A); }
+.phase-3 .phase-header { background: linear-gradient(135deg, var(--terra), var(--terra-light)); }
+.phase-header h3 {
+  font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 400;
+}
+.phase-header p { font-size: 12px; opacity: .85; margin-top: 2px; }
+.phase-body { background: var(--white); padding: 16px 20px; }
+.week-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 0; border-bottom: 1px solid var(--beige);
+}
+.week-row:last-child { border-bottom: none; }
+.week-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 13px; font-weight: 600; flex-shrink: 0;
+}
+.phase-1 .week-num { background: var(--sage-light); color: var(--sage-dark); }
+.phase-2 .week-num { background: var(--beige); color: var(--ink-soft); }
+.phase-3 .week-num { background: #F5E8E0; color: var(--terra); }
+.week-info { flex: 1; }
+.week-title { font-size: 14px; font-weight: 500; }
+.week-desc { font-size: 12px; color: var(--ink-muted); margin-top: 1px; }
+.week-done { font-size: 18px; }
+
+/* ── DAY PLAN ── */
+.day-plan-grid { display: flex; flex-direction: column; gap: 6px; }
+.day-row {
+  display: flex; align-items: flex-start; gap: 12px;
+  padding: 12px; background: var(--cream); border-radius: var(--radius-sm);
+  cursor: pointer; transition: background .2s;
+}
+.day-row:active { background: var(--beige); }
+.day-circle {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 600;
+}
+.today-circle { background: var(--sage-dark); color: white; }
+.done-circle { background: var(--sage-light); color: var(--sage-dark); }
+.future-circle { background: var(--beige); color: var(--ink-muted); }
+.day-row-info { flex: 1; }
+.day-row-name { font-size: 14px; font-weight: 500; }
+.day-row-focus { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+.day-row-dur { font-size: 11px; background: var(--beige); padding: 2px 8px; border-radius: 20px; color: var(--ink-soft); margin-top: 4px; display: inline-block; }
+
+/* ── EXERCISE CARDS ── */
+.exercise-list { display: flex; flex-direction: column; gap: 10px; padding: 0 16px; }
+.exo-card {
+  background: var(--white); border-radius: var(--radius);
+  box-shadow: var(--shadow); overflow: hidden;
+}
+.exo-header {
+  padding: 14px 16px; display: flex; align-items: center; gap: 10px;
+  cursor: pointer;
+}
+.exo-cat-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+}
+.cat-ventre { background: var(--sage); }
+.cat-fessiers { background: var(--terra); }
+.cat-dos { background: #8B9DC3; }
+.cat-cardio { background: #C4A55A; }
+.cat-yoga { background: var(--rose); }
+.exo-name { font-size: 15px; font-weight: 500; flex: 1; }
+.exo-level {
+  font-size: 11px; padding: 3px 8px; border-radius: 20px;
+  background: var(--beige); color: var(--ink-soft);
+}
+.exo-body {
+  padding: 0 16px 16px;
+  display: none;
+  border-top: 1px solid var(--beige);
+}
+.exo-body.open { display: block; }
+.exo-section { margin-top: 12px; }
+.exo-section-title {
+  font-size: 11px; font-weight: 500; letter-spacing: 1px;
+  text-transform: uppercase; color: var(--ink-muted); margin-bottom: 6px;
+}
+.exo-section p { font-size: 14px; color: var(--ink-soft); line-height: 1.6; }
+.exo-muscles {
+  display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px;
+}
+.muscle-tag {
+  background: var(--sage-light); color: var(--sage-dark);
+  padding: 3px 10px; border-radius: 20px; font-size: 12px;
+}
+.exo-steps { counter-reset: step; display: flex; flex-direction: column; gap: 8px; }
+.exo-step {
+  display: flex; gap: 10px; align-items: flex-start;
+}
+.step-num {
+  width: 24px; height: 24px; border-radius: 50%;
+  background: var(--sage-dark); color: white;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 600; flex-shrink: 0; margin-top: 1px;
+}
+.exo-step p { font-size: 14px; color: var(--ink-soft); flex: 1; }
+.warning-box {
+  background: #FFF5F0; border-left: 3px solid var(--terra);
+  padding: 10px 12px; border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-top: 10px;
+}
+.warning-box p { font-size: 13px; color: var(--terra); }
+.feel-good { background: var(--sage-light); padding: 8px 12px; border-radius: var(--radius-sm); margin-top: 8px; }
+.feel-good p { font-size: 13px; color: var(--sage-dark); }
+.feel-bad { background: var(--rose-light); padding: 8px 12px; border-radius: var(--radius-sm); margin-top: 6px; }
+.feel-bad p { font-size: 13px; color: #A05050; }
+
+/* ── FILTER PILLS ── */
+.filter-row { display: flex; gap: 8px; padding: 12px 16px; overflow-x: auto; scrollbar-width: none; }
+.filter-row::-webkit-scrollbar { display: none; }
+.filter-pill {
+  padding: 7px 14px; border-radius: 20px; border: 1.5px solid var(--sand);
+  background: var(--white); font-size: 13px; font-weight: 500;
+  cursor: pointer; white-space: nowrap; transition: all .2s; color: var(--ink-soft);
+  font-family: 'DM Sans', sans-serif;
+}
+.filter-pill.active {
+  background: var(--sage-dark); color: white; border-color: var(--sage-dark);
+}
+
+/* ── NUTRITION ── */
+.macro-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.macro-box {
+  background: var(--cream); border-radius: var(--radius-sm); padding: 14px;
+  text-align: center;
+}
+.macro-val { font-size: 24px; font-weight: 600; color: var(--ink); }
+.macro-unit { font-size: 12px; color: var(--ink-muted); }
+.macro-name { font-size: 12px; color: var(--ink-soft); margin-top: 4px; }
+.macro-bar { height: 6px; border-radius: 3px; background: var(--sand); margin-top: 8px; overflow: hidden; }
+.macro-fill { height: 100%; border-radius: 3px; background: var(--sage); }
+.fill-prot { background: var(--terra); }
+.fill-lip { background: var(--rose); }
+.fill-gluc { background: var(--sage); }
+
+.meal-example {
+  background: var(--cream); border-radius: var(--radius-sm); padding: 14px; margin-top: 10px;
+}
+.meal-title { font-size: 13px; font-weight: 500; color: var(--ink); margin-bottom: 8px; }
+.meal-items { display: flex; flex-direction: column; gap: 4px; }
+.meal-item { font-size: 13px; color: var(--ink-soft); display: flex; align-items: center; gap: 6px; }
+.meal-item::before { content: '·'; color: var(--sage-dark); font-size: 18px; line-height: 1; }
+
+.info-box {
+  background: var(--sage-light); border-radius: var(--radius-sm); padding: 14px; margin-top: 10px;
+}
+.info-box p { font-size: 13px; color: var(--sage-dark); line-height: 1.7; }
+.info-box.terra { background: #FFF0E8; }
+.info-box.terra p { color: var(--terra); }
+
+/* ── PROGRESS PAGE ── */
+.input-row { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.input-label { font-size: 13px; font-weight: 500; color: var(--ink-soft); }
+.input-field {
+  padding: 12px 14px; border: 1.5px solid var(--sand); border-radius: var(--radius-sm);
+  font-family: 'DM Sans', sans-serif; font-size: 15px; color: var(--ink);
+  background: var(--cream); width: 100%;
+  transition: border-color .2s;
+}
+.input-field:focus { outline: none; border-color: var(--sage-dark); }
+.input-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.chart-container { width: 100%; height: 140px; position: relative; }
+.chart-svg { width: 100%; height: 100%; }
+.weight-log { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.log-entry {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 8px 12px; background: var(--cream); border-radius: var(--radius-sm);
+}
+.log-date { font-size: 12px; color: var(--ink-muted); }
+.log-val { font-size: 14px; font-weight: 500; }
+.log-del { font-size: 18px; cursor: pointer; color: var(--ink-muted); padding: 0 4px; }
+
+/* ── JOURNAL ── */
+.journal-entry-form { display: flex; flex-direction: column; gap: 10px; }
+.emoji-row { display: flex; gap: 8px; flex-wrap: wrap; }
+.emoji-btn {
+  width: 44px; height: 44px; border-radius: 12px; border: 2px solid var(--sand);
+  background: var(--cream); font-size: 20px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: all .2s;
+}
+.emoji-btn.selected { border-color: var(--sage-dark); background: var(--sage-light); }
+.scale-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.scale-btn {
+  width: 38px; height: 38px; border-radius: 10px; border: 1.5px solid var(--sand);
+  background: var(--cream); font-size: 14px; font-weight: 600; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; transition: all .2s;
+  font-family: 'DM Sans', sans-serif; color: var(--ink);
+}
+.scale-btn.selected { background: var(--sage-dark); color: white; border-color: var(--sage-dark); }
+textarea.input-field { resize: none; height: 80px; }
+.journal-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.journal-item {
+  background: var(--cream); border-radius: var(--radius-sm); padding: 12px 14px;
+}
+.journal-item-header { display: flex; justify-content: space-between; margin-bottom: 4px; }
+.journal-item-date { font-size: 12px; color: var(--ink-muted); }
+.journal-item-text { font-size: 14px; color: var(--ink-soft); }
+
+/* ── SAFETY BANNER ── */
+.safety-banner {
+  background: var(--beige); border-radius: var(--radius-sm);
+  padding: 14px 16px; margin: 0 16px 12px; border-left: 3px solid var(--terra);
+}
+.safety-banner p { font-size: 12px; color: var(--ink-soft); line-height: 1.7; }
+.safety-banner strong { color: var(--terra); }
+
+/* ── MODE CARDS ── */
+.mode-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 0 16px; }
+.mode-card {
+  background: var(--white); border-radius: var(--radius); padding: 16px;
+  box-shadow: var(--shadow); cursor: pointer; transition: all .2s;
+  text-align: center;
+}
+.mode-card:active { transform: scale(.97); }
+.mode-emoji { font-size: 28px; margin-bottom: 8px; }
+.mode-title { font-size: 14px; font-weight: 500; }
+.mode-desc { font-size: 11px; color: var(--ink-muted); margin-top: 3px; }
+
+/* ── SEANCE MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0; background: rgba(0,0,0,.4);
+  z-index: 200; display: flex; align-items: flex-end;
+  opacity: 0; pointer-events: none; transition: opacity .3s;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-sheet {
+  background: var(--white); border-radius: 24px 24px 0 0;
+  width: 100%; max-height: 90vh; overflow-y: auto;
+  transform: translateY(100%); transition: transform .35s cubic-bezier(.32,.72,0,1);
+  padding: 0 0 max(20px, env(safe-area-inset-bottom));
+}
+.modal-overlay.open .modal-sheet { transform: translateY(0); }
+.modal-handle {
+  width: 40px; height: 4px; background: var(--sand); border-radius: 2px;
+  margin: 14px auto 0;
+}
+.modal-header { padding: 16px 20px 12px; border-bottom: 1px solid var(--beige); }
+.modal-header h3 { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 400; }
+.modal-body { padding: 16px 20px; }
+.exercise-block {
+  background: var(--cream); border-radius: var(--radius-sm); padding: 14px; margin-bottom: 10px;
+}
+.ex-block-name { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+.ex-block-detail { font-size: 13px; color: var(--ink-soft); }
+.ex-block-why { font-size: 12px; color: var(--sage-dark); margin-top: 6px; font-style: italic; }
+.timer-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+.rest-badge { background: var(--rose-light); padding: 6px 12px; border-radius: 20px; font-size: 12px; color: var(--terra); }
+
+/* ── PROGRESS BAR 30 DAYS ── */
+.progress-30 { padding: 0 16px; margin-bottom: 12px; }
+.progress-track {
+  height: 8px; background: var(--sand); border-radius: 4px; overflow: hidden; margin-top: 6px;
+}
+.progress-fill {
+  height: 100%; background: linear-gradient(90deg, var(--sage-dark), var(--sage-light));
+  border-radius: 4px; transition: width .6s ease;
+}
+.progress-days { font-size: 12px; color: var(--ink-muted); margin-top: 4px; text-align: right; }
+
+/* ── TABS ── */
+.tab-row { display: flex; padding: 0 16px; gap: 8px; margin-bottom: 4px; }
+.tab-btn {
+  flex: 1; padding: 10px; border-radius: var(--radius-sm); border: none;
+  font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 500;
+  cursor: pointer; transition: all .2s; background: var(--beige); color: var(--ink-soft);
+}
+.tab-btn.active { background: var(--sage-dark); color: white; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+/* ── ALLAITEMENT WARNING ── */
+.allait-box {
+  background: linear-gradient(135deg, var(--rose-light), #F5E8F0);
+  border-radius: var(--radius); padding: 16px 18px; margin: 0 16px 12px;
+}
+.allait-title { font-family: 'Cormorant Garamond', serif; font-size: 18px; margin-bottom: 6px; }
+.allait-text { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+
+/* ── STEPS GOAL ── */
+.steps-visual {
+  display: flex; flex-direction: column; gap: 6px;
+}
+.step-week {
+  display: flex; align-items: center; gap: 10px;
+}
+.step-week-label { font-size: 12px; color: var(--ink-soft); width: 60px; flex-shrink: 0; }
+.step-bar { flex: 1; height: 10px; background: var(--sand); border-radius: 5px; overflow: hidden; }
+.step-fill { height: 100%; background: var(--sage); border-radius: 5px; }
+.step-val { font-size: 12px; color: var(--ink-muted); width: 55px; text-align: right; }
+
+/* ── RESPONSIVE DESKTOP ── */
+@media (min-width: 640px) {
+  body { max-width: 420px; margin: 0 auto; }
+}
+
+/* ── SPINNER ── */
+.spinner {
+  width: 30px; height: 30px; border: 3px solid var(--sand);
+  border-top-color: var(--sage-dark); border-radius: 50%;
+  animation: spin .7s linear infinite; margin: 20px auto;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── TOAST ── */
+.toast {
+  position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%) translateY(20px);
+  background: var(--ink); color: white; padding: 10px 20px; border-radius: 20px;
+  font-size: 13px; z-index: 300; opacity: 0; transition: all .3s; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<!-- ══════════════════════════════════════
+     PAGE: AUJOURD'HUI
+══════════════════════════════════════ -->
+<div class="page active" id="page-today">
+
+  <div class="today-hero" id="today-hero">
+    <div class="day-badge" id="day-badge">Jour 1</div>
+    <div class="today-quote" id="today-quote">"Aujourd'hui, on fait simple."</div>
+    <div class="today-sub" id="today-sub">Reconnexion · Phase 1</div>
+  </div>
+
+  <!-- Barre 30 jours -->
+  <div class="progress-30" style="margin-top:16px;">
+    <div style="display:flex;justify-content:space-between;align-items:center;">
+      <span class="section-label" style="padding:0;">Progression 30 jours</span>
+      <span class="section-label" style="padding:0;" id="prog-pct">0%</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="prog-bar" style="width:0%"></div></div>
+    <div class="progress-days" id="prog-days">Démarrée le <span id="start-date-display">—</span></div>
+  </div>
+
+  <!-- Séance du jour -->
+  <div class="seance-card" id="seance-card">
+    <div class="card-header">
+      <div class="card-icon icon-sage" id="seance-icon">🌿</div>
+      <div>
+        <div class="card-title" id="seance-title">Fessiers + Ventre profond</div>
+        <div style="font-size:12px;color:var(--ink-muted)" id="seance-phase">Phase 1 · Semaine 1</div>
+      </div>
+    </div>
+    <div class="seance-meta" id="seance-meta">
+      <span class="meta-pill green" id="meta-dur">⏱ 12–30 min</span>
+      <span class="meta-pill terra" id="meta-focus">🍑 Fessiers</span>
+      <span class="meta-pill" id="meta-energy">💚 Énergie douce</span>
+    </div>
+    <div class="version-buttons">
+      <button class="btn btn-secondary" onclick="openSeance('short')">⚡ 5–12 min</button>
+      <button class="btn btn-primary" onclick="openSeance('normal')">✨ 15–25 min</button>
+      <button class="btn btn-secondary" onclick="openSeance('full')">🌟 30–45 min</button>
+    </div>
+    <button class="btn btn-soft btn-full" onclick="openMode('tired')">😴 Je suis fatiguée aujourd'hui</button>
+  </div>
+
+  <!-- Modes rapides -->
+  <div class="section-label">Alternatives du jour</div>
+  <div class="mode-grid">
+    <div class="mode-card" onclick="openMode('baby')">
+      <div class="mode-emoji">👶</div>
+      <div class="mode-title">Bébé dort</div>
+      <div class="mode-desc">5–10 min, silencieux</div>
+    </div>
+    <div class="mode-card" onclick="openMode('back')">
+      <div class="mode-emoji">🌸</div>
+      <div class="mode-title">Douleur dos</div>
+      <div class="mode-desc">Mobilité douce</div>
+    </div>
+    <div class="mode-card" onclick="openMode('walk')">
+      <div class="mode-emoji">🌤</div>
+      <div class="mode-title">Beau temps</div>
+      <div class="mode-desc">Sortie marche</div>
+    </div>
+    <div class="mode-card" onclick="openMode('motivated')">
+      <div class="mode-emoji">💪</div>
+      <div class="mode-title">Motivée !</div>
+      <div class="mode-desc">Version complète</div>
+    </div>
+  </div>
+
+  <!-- Checklist quotidienne -->
+  <div class="section-label">Checklist du jour</div>
+  <div class="card">
+    <div class="checklist" id="daily-checklist">
+      <!-- Généré par JS -->
+    </div>
+    <button class="btn btn-primary btn-full" style="margin-top:14px" onclick="saveChecklist()">Sauvegarder ma journée ✓</button>
+  </div>
+
+  <!-- Règle low friction -->
+  <div class="card" style="background:linear-gradient(135deg,var(--sage-light),#E8F0E8);">
+    <p style="font-family:'Cormorant Garamond',serif;font-size:17px;font-style:italic;color:var(--sage-dark);text-align:center;line-height:1.5">"Même 5 minutes comptent.<br>L'objectif est de garder le fil,<br>pas d'être parfaite."</p>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: PROGRAMME
+══════════════════════════════════════ -->
+<div class="page" id="page-program">
+
+  <div class="page-header">
+    <h1>Programme 30 jours</h1>
+    <p>3 phases · Progressif · Sécurisé</p>
+  </div>
+
+  <div style="height:16px"></div>
+
+  <!-- Phases -->
+  <div class="phase-card phase-1">
+    <div class="phase-header">
+      <div style="font-size:11px;letter-spacing:1px;opacity:.8;margin-bottom:4px">PHASE 1 · JOURS 1–10</div>
+      <h3>Reconnexion & Sécurité</h3>
+      <p>Respirer · Activer · Habitudes · 10–20 min/séance</p>
+    </div>
+    <div class="phase-body">
+      <div id="phase1-weeks"></div>
+    </div>
+  </div>
+
+  <div class="phase-card phase-2">
+    <div class="phase-header">
+      <div style="font-size:11px;letter-spacing:1px;opacity:.8;margin-bottom:4px">PHASE 2 · JOURS 11–20</div>
+      <h3>Renforcement Doux</h3>
+      <p>Volume léger · Fessiers · Cardio doux · 20–35 min</p>
+    </div>
+    <div class="phase-body">
+      <div id="phase2-weeks"></div>
+    </div>
+  </div>
+
+  <div class="phase-card phase-3">
+    <div class="phase-header">
+      <div style="font-size:11px;letter-spacing:1px;opacity:.8;margin-bottom:4px">PHASE 3 · JOURS 21–30</div>
+      <h3>Transformation Durable</h3>
+      <p>Recomposition · Endurance · Fessiers toniques · 25–45 min</p>
+    </div>
+    <div class="phase-body">
+      <div id="phase3-weeks"></div>
+    </div>
+  </div>
+
+  <!-- Planning semaine type -->
+  <div class="section-label">Planning hebdomadaire type</div>
+  <div class="card" style="padding:14px 16px">
+    <div class="day-plan-grid" id="week-plan"></div>
+  </div>
+
+  <!-- Règles progression -->
+  <div class="section-label">Règles de progression</div>
+  <div class="card">
+    <div style="display:flex;flex-direction:column;gap:10px">
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <span style="font-size:18px">🐢</span>
+        <p style="font-size:14px;color:var(--ink-soft)">On augmente lentement. Si un exercice est douloureux ou inconfortable, on revient à la version plus facile.</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <span style="font-size:18px">🔁</span>
+        <p style="font-size:14px;color:var(--ink-soft)">Répétition avant progression. Maîtriser un mouvement avant d'ajouter du poids ou de la résistance.</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <span style="font-size:18px">💤</span>
+        <p style="font-size:14px;color:var(--ink-soft)">Le repos est productif. Le corps se renforce pendant la récupération, pas pendant l'effort.</p>
+      </div>
+      <div style="display:flex;gap:10px;align-items:flex-start">
+        <span style="font-size:18px">🌿</span>
+        <p style="font-size:14px;color:var(--ink-soft)">Jamais de douleur supérieure à 3/10. Sensation de travail musculaire = OK. Douleur = STOP.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Safety -->
+  <div class="safety-banner">
+    <p><strong>⚠️ Règles de sécurité importantes</strong><br>
+    Arrêter immédiatement si : douleur &gt;3/10 · fuite urinaire · sensation de lourdeur périnéale · douleur cicatrice · vertige · essoufflement anormal.<br><br>
+    Ce programme ne remplace pas ton kiné, ta sage-femme ou ton médecin. En cas de doute, consulte avant de continuer.</p>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: EXERCICES
+══════════════════════════════════════ -->
+<div class="page" id="page-exercises">
+
+  <div class="page-header">
+    <h1>Bibliothèque</h1>
+    <p>Exercices adaptés · Fiches détaillées</p>
+  </div>
+
+  <div class="filter-row" id="filter-row">
+    <button class="filter-pill active" onclick="filterExo('all',this)">Tous</button>
+    <button class="filter-pill" onclick="filterExo('ventre',this)">🌿 Ventre</button>
+    <button class="filter-pill" onclick="filterExo('fessiers',this)">🍑 Fessiers</button>
+    <button class="filter-pill" onclick="filterExo('dos',this)">💙 Dos</button>
+    <button class="filter-pill" onclick="filterExo('cardio',this)">🚶 Cardio</button>
+    <button class="filter-pill" onclick="filterExo('yoga',this)">🧘 Yoga/Pilates</button>
+  </div>
+
+  <div class="exercise-list" id="exercise-list">
+    <!-- Généré par JS -->
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: NUTRITION
+══════════════════════════════════════ -->
+<div class="page" id="page-nutrition">
+
+  <div class="page-header">
+    <h1>Nutrition</h1>
+    <p>Calories · Macros · Allaitement</p>
+  </div>
+
+  <div style="height:16px"></div>
+
+  <!-- Calories -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-terra">🥗</div>
+      <div class="card-title">Tes objectifs caloriques</div>
+    </div>
+    <div class="info-box" style="margin-top:0;margin-bottom:12px">
+      <p>BMR estimé (Mifflin-St Jeor) : <strong>~1 320 kcal</strong><br>
+      TDEE (activité légère + 4 000 pas) : <strong>~1 585 kcal</strong><br>
+      +Allaitement partiel (3–4 tétées) : <strong>+200–300 kcal</strong><br>
+      TDEE total estimé : <strong>~1 785–1 885 kcal</strong></p>
+    </div>
+    <div class="macro-grid">
+      <div class="macro-box">
+        <div class="macro-val">1 650</div>
+        <div class="macro-unit">kcal / jour</div>
+        <div class="macro-name">Minimum sécurisé</div>
+        <div class="macro-bar"><div class="macro-fill fill-gluc" style="width:70%"></div></div>
+      </div>
+      <div class="macro-box">
+        <div class="macro-val">1 750</div>
+        <div class="macro-unit">kcal / jour</div>
+        <div class="macro-name">Cible douce</div>
+        <div class="macro-bar"><div class="macro-fill fill-gluc" style="width:80%"></div></div>
+      </div>
+      <div class="macro-box">
+        <div class="macro-val">1 850</div>
+        <div class="macro-unit">kcal / jour</div>
+        <div class="macro-name">Si fatigue/faim</div>
+        <div class="macro-bar"><div class="macro-fill fill-gluc" style="width:90%"></div></div>
+      </div>
+      <div class="macro-box" style="background:var(--rose-light)">
+        <div class="macro-val" style="color:var(--terra)">–10%</div>
+        <div class="macro-unit">max déficit</div>
+        <div class="macro-name">Déficit progressif</div>
+        <div class="macro-bar"><div class="macro-fill fill-prot" style="width:40%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Macros -->
+  <div class="card">
+    <div class="card-header">
+      <div class="card-icon icon-sage">⚖️</div>
+      <div class="card-title">Macronutriments</div>
+    </div>
+    <div class="macro-grid">
+      <div class="macro-box">
+        <div class="macro-val" style="color:var(--terra)">100–115g</div>
+        <div class="macro-unit">protéines/j</div>
+        <div class="macro-name">~1,7g/kg · Masse musculaire</div>
+        <div class="macro-bar"><div class="macro-fill fill-prot" style="width:75%"></div></div>
+      </div>
+      <div class="macro-box">
+        <div class="macro-val" style="color:var(--rose)">55–65g</div>
+        <div class="macro-unit">lipides/j</div>
+        <div class="macro-name">Hormones · Satiété</div>
+        <div class="macro-bar"><div class="macro-fill fill-lip" style="width:60%"></div></div>
+      </div>
+      <div class="macro-box">
+        <div class="macro-val" style="color:var(--sage-dark)">160–180g</div>
+        <div class="macro-unit">glucides/j</div>
+        <div class="macro-name">Énergie · Lait · SOPK</div>
+        <div class="macro-bar"><div class="macro-fill fill-gluc" style="width:70%"></div></div>
+      </div>
+      <div class="macro-box">
+        <div class="macro-val" style="color:#8B9DC3">25–30g</div>
+        <div class="macro-unit">fibres/j</div>
+        <div class="macro-name">Légumes · Légumineuses</div>
+        <div class="macro-bar"><div class="macro-fill" style="width:65%;background:#8B9DC3"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Exemples repas -->
+  <div class="section-label">Exemples de journée</div>
+  <div class="card">
+    <div class="meal-example">
+      <div class="meal-title">🌅 Petit-déjeuner compatible SOPK</div>
+      <div class="meal-items">
+        <div class="meal-item">Flocons d'avoine (50g) + lait d'amande</div>
+        <div class="meal-item">Œuf dur ou cottage cheese (15–20g protéines)</div>
+        <div class="meal-item">Myrtilles + noix (antioxydants, graisses bonnes)</div>
+        <div class="meal-item">Cannelle (sensibilité insuline SOPK)</div>
+      </div>
+    </div>
+    <div class="meal-example">
+      <div class="meal-title">🥗 Déjeuner type</div>
+      <div class="meal-items">
+        <div class="meal-item">Poulet / poisson / légumineuses (150g)</div>
+        <div class="meal-item">Riz complet ou patate douce (80g cuit)</div>
+        <div class="meal-item">Légumes variés à volonté</div>
+        <div class="meal-item">Huile d'olive + citron</div>
+      </div>
+    </div>
+    <div class="meal-example">
+      <div class="meal-title">🤱 Collation post-allaitement</div>
+      <div class="meal-items">
+        <div class="meal-item">Yaourt grec nature (15g protéines)</div>
+        <div class="meal-item">Fruit frais + amandes (10–12)</div>
+        <div class="meal-item">Eau ou infusion chaude</div>
+      </div>
+    </div>
+    <div class="meal-example">
+      <div class="meal-title">🍽 Dîner familial simple</div>
+      <div class="meal-items">
+        <div class="meal-item">Soupe de légumes + œufs ou légumineuses</div>
+        <div class="meal-item">Pain complet (1 tranche) ou salade</div>
+        <div class="meal-item">Laitage ou fruit pour finir</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Allaitement -->
+  <div class="allait-box">
+    <div class="allait-title">💗 Allaitement & nutrition</div>
+    <div class="allait-text">
+      <strong>Ne jamais descendre sous 1 600 kcal</strong> pendant l'allaitement.<br><br>
+      Si fatigue inhabituelle, faim excessive, humeur dégradée ou moins de lait → augmente de 100–150 kcal et observe 3 jours.<br><br>
+      La perte de gras sera naturellement plus lente. C'est normal. C'est sain. La régularité sur 30 jours vaut plus qu'un déficit agressif sur 2 semaines.
+    </div>
+  </div>
+
+  <!-- Messages motivation -->
+  <div class="card" style="background:linear-gradient(135deg,var(--beige),var(--cream))">
+    <div style="display:flex;flex-direction:column;gap:12px">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--ink);">"On ne cherche pas à manger le moins possible, on cherche à manger assez bien pour perdre lentement."</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--ink);">"Si la faim, la fatigue ou la lactation se dégradent, on augmente légèrement."</p>
+      <p style="font-family:'Cormorant Garamond',serif;font-size:16px;font-style:italic;color:var(--ink);">"La priorité est la régularité, pas la perfection."</p>
+    </div>
+  </div>
+
+  <!-- Samsung Watch + Yazio -->
+  <div class="section-label">Suivi Samsung Watch & Yazio</div>
+  <div class="card">
+    <div style="margin-bottom:12px">
+      <div style="font-size:14px;font-weight:500;margin-bottom:8px">📱 Yazio — quoi suivre</div>
+      <div class="checklist" id="yazio-list"></div>
+    </div>
+    <div>
+      <div style="font-size:14px;font-weight:500;margin-bottom:8px">⌚ Samsung Watch 7 — indicateurs</div>
+      <div class="checklist" id="watch-list"></div>
+    </div>
+  </div>
+
+  <!-- Objectifs de pas -->
+  <div class="section-label">Objectifs de pas — progression douce</div>
+  <div class="card">
+    <div class="steps-visual" id="steps-goals"></div>
+    <div class="info-box" style="margin-top:12px">
+      <p>Pas besoin d'atteindre 10 000 pas. L'important : <strong>progresser doucement</strong> sans stress. Une balade de 20 minutes avec le bébé = ~2 000 pas et ça compte !</p>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: PROGRESSION
+══════════════════════════════════════ -->
+<div class="page" id="page-progress">
+
+  <div class="page-header">
+    <h1>Ma progression</h1>
+    <p>Tendances · Mesures · Bien-être</p>
+  </div>
+
+  <div style="height:16px"></div>
+
+  <!-- Tabs -->
+  <div class="tab-row">
+    <button class="tab-btn active" onclick="switchTab('poids')">Poids</button>
+    <button class="tab-btn" onclick="switchTab('mesures')">Mesures</button>
+    <button class="tab-btn" onclick="switchTab('bienetre')">Bien-être</button>
+  </div>
+
+  <!-- TAB POIDS -->
+  <div class="tab-content active" id="tab-poids">
+    <div class="card" style="margin-top:12px">
+      <div class="card-header">
+        <div class="card-icon icon-sage">⚖️</div>
+        <div class="card-title">Poids</div>
+      </div>
+      <div class="info-box" style="margin-bottom:12px">
+        <p>📊 La balance mesure une tendance, pas une vérité absolue. Le poids varie de 1 à 2 kg dans la journée. Prends ta mesure le matin à jeun, une fois par semaine maximum.</p>
+      </div>
+      <div class="input-row">
+        <div class="input-label">Ajouter une pesée (kg)</div>
+        <div style="display:flex;gap:8px">
+          <input class="input-field" type="number" id="weight-input" placeholder="58.7" step="0.1" style="flex:1">
+          <button class="btn btn-primary" style="flex:0;padding:12px 16px" onclick="addWeight()">+</button>
+        </div>
+      </div>
+      <!-- Chart SVG -->
+      <div class="chart-container" id="weight-chart-container">
+        <canvas id="weight-chart" style="width:100%;height:140px"></canvas>
+        <p id="weight-chart-empty" style="text-align:center;color:var(--ink-muted);font-size:13px;padding:40px 0">Ajoute tes premières mesures pour voir ta courbe ✨</p>
+      </div>
+      <div class="weight-log" id="weight-log"></div>
+    </div>
+  </div>
+
+  <!-- TAB MESURES -->
+  <div class="tab-content" id="tab-mesures">
+    <div class="card" style="margin-top:12px">
+      <div class="card-header">
+        <div class="card-icon icon-terra">📏</div>
+        <div class="card-title">Tour de taille & hanches</div>
+      </div>
+      <div class="input-grid">
+        <div class="input-row">
+          <div class="input-label">Tour de taille (cm)</div>
+          <input class="input-field" type="number" id="waist-input" placeholder="ex: 76">
+        </div>
+        <div class="input-row">
+          <div class="input-label">Tour de hanches (cm)</div>
+          <input class="input-field" type="number" id="hip-input" placeholder="ex: 95">
+        </div>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="saveMeasures()">Enregistrer les mesures</button>
+      <div class="weight-log" id="measures-log" style="margin-top:12px"></div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-icon icon-rose">📸</div>
+        <div class="card-title">Photos de progression</div>
+      </div>
+      <p style="font-size:13px;color:var(--ink-soft)">Toutes les 2 semaines (j1, j15, j30). Même heure, même lumière, même position. Tu n'as à montrer ces photos à personne — elles sont pour toi.</p>
+      <div class="info-box" style="margin-top:10px">
+        <p>La photo révèle ce que la balance ne voit pas : posture, tonicité, silhouette. Et souvent bien plus que les chiffres. 💪</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAB BIEN-ÊTRE -->
+  <div class="tab-content" id="tab-bienetre">
+    <div class="card" style="margin-top:12px">
+      <div class="card-header">
+        <div class="card-icon icon-rose">💚</div>
+        <div class="card-title">Indicateurs hebdomadaires</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:10px" id="wellness-form">
+        <!-- Généré par JS -->
+      </div>
+      <button class="btn btn-primary btn-full" style="margin-top:14px" onclick="saveWellness()">Enregistrer cette semaine</button>
+    </div>
+    <div class="card">
+      <div class="card-title" style="font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:10px">Mes semaines</div>
+      <div id="wellness-log"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     PAGE: JOURNAL
+══════════════════════════════════════ -->
+<div class="page" id="page-journal">
+
+  <div class="page-header">
+    <h1>Journal</h1>
+    <p>Ressenti · Humeur · Notes</p>
+  </div>
+
+  <div style="height:16px"></div>
+
+  <div class="card">
+    <div class="card-title" style="font-family:'Cormorant Garamond',serif;font-size:20px;margin-bottom:14px">Comment tu te sens aujourd'hui ?</div>
+    <div class="journal-entry-form" id="journal-form">
+      <div class="input-row">
+        <div class="input-label">😊 Humeur générale</div>
+        <div class="emoji-row" id="mood-row">
+          <button class="emoji-btn" data-val="😴" onclick="selectEmoji(this,'mood')">😴</button>
+          <button class="emoji-btn" data-val="😔" onclick="selectEmoji(this,'mood')">😔</button>
+          <button class="emoji-btn" data-val="😐" onclick="selectEmoji(this,'mood')">😐</button>
+          <button class="emoji-btn" data-val="🙂" onclick="selectEmoji(this,'mood')">🙂</button>
+          <button class="emoji-btn" data-val="😊" onclick="selectEmoji(this,'mood')">😊</button>
+          <button class="emoji-btn" data-val="🥰" onclick="selectEmoji(this,'mood')">🥰</button>
+        </div>
+      </div>
+      <div class="input-row">
+        <div class="input-label">⚡ Énergie (0=épuisée · 5=pleine forme)</div>
+        <div class="scale-row" id="energy-row">
+          <button class="scale-btn" data-type="energy" onclick="selectScale(this,'energy')">0</button>
+          <button class="scale-btn" data-type="energy" onclick="selectScale(this,'energy')">1</button>
+          <button class="scale-btn" data-type="energy" onclick="selectScale(this,'energy')">2</button>
+          <button class="scale-btn" data-type="energy" onclick="selectScale(this,'energy')">3</button>
+          <button class="scale-btn" data-type="energy" onclick="selectScale(this,'energy')">4</button>
+          <button class="scale-btn" data-type="energy" onclick="selectScale(this,'energy')">5</button>
+        </div>
+      </div>
+      <div class="input-row">
+        <div class="input-label">🌸 Douleur dos (0=aucune · 5=forte)</div>
+        <div class="scale-row" id="pain-row">
+          <button class="scale-btn" data-type="pain" onclick="selectScale(this,'pain')">0</button>
+          <button class="scale-btn" data-type="pain" onclick="selectScale(this,'pain')">1</button>
+          <button class="scale-btn" data-type="pain" onclick="selectScale(this,'pain')">2</button>
+          <button class="scale-btn" data-type="pain" onclick="selectScale(this,'pain')">3</button>
+          <button class="scale-btn" data-type="pain" onclick="selectScale(this,'pain')">4</button>
+          <button class="scale-btn" data-type="pain" onclick="selectScale(this,'pain')">5</button>
+        </div>
+      </div>
+      <div class="input-row">
+        <div class="input-label">🤱 Allaitement OK ?</div>
+        <div class="emoji-row">
+          <button class="emoji-btn" data-val="oui" onclick="selectEmoji(this,'allait')">✅</button>
+          <button class="emoji-btn" data-val="bof" onclick="selectEmoji(this,'allait')">🤔</button>
+          <button class="emoji-btn" data-val="non" onclick="selectEmoji(this,'allait')">⚠️</button>
+        </div>
+      </div>
+      <div class="input-row">
+        <div class="input-label">✏️ Notes libres</div>
+        <textarea class="input-field" id="journal-notes" placeholder="Comment s'est passée ta journée ? Comment tu te sens dans ton corps ? Qu'est-ce qui était facile ou difficile ?"></textarea>
+      </div>
+      <button class="btn btn-primary btn-full" onclick="saveJournalEntry()">Enregistrer 💚</button>
+    </div>
+  </div>
+
+  <div class="section-label">Mes entrées récentes</div>
+  <div style="padding:0 16px" id="journal-history"></div>
+
+</div>
+
+<!-- ══════════════════════════════════════
+     MODAL SÉANCE
+══════════════════════════════════════ -->
+<div class="modal-overlay" id="seance-modal" onclick="closeModalOutside(event)">
+  <div class="modal-sheet">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <h3 id="modal-title">Séance du jour</h3>
+      <div class="seance-meta" id="modal-meta" style="margin-top:8px;margin-bottom:0"></div>
+    </div>
+    <div class="modal-body" id="modal-body">
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     BOTTOM NAV
+══════════════════════════════════════ -->
+<nav class="bottom-nav">
+  <button class="nav-item active" onclick="goTo('today', this)">
+    <div class="nav-icon">🌿</div>Aujourd'hui
+  </button>
+  <button class="nav-item" onclick="goTo('program', this)">
+    <div class="nav-icon">📅</div>Programme
+  </button>
+  <button class="nav-item" onclick="goTo('exercises', this)">
+    <div class="nav-icon">💪</div>Exercices
+  </button>
+  <button class="nav-item" onclick="goTo('nutrition', this)">
+    <div class="nav-icon">🥗</div>Nutrition
+  </button>
+  <button class="nav-item" onclick="goTo('progress', this)">
+    <div class="nav-icon">📈</div>Suivi
+  </button>
+  <button class="nav-item" onclick="goTo('journal', this)">
+    <div class="nav-icon">📓</div>Journal
+  </button>
+</nav>
+
+<script>
+// ══════════════════════════════════════
+// DATA & STATE
+// ══════════════════════════════════════
+
+const APP_KEY = 'renaissance_app';
+
+function loadState() {
+  try { return JSON.parse(localStorage.getItem(APP_KEY)) || {}; }
+  catch { return {}; }
+}
+function saveState(state) {
+  localStorage.setItem(APP_KEY, JSON.stringify(state));
+}
+
+let state = loadState();
+if (!state.startDate) {
+  state.startDate = new Date().toISOString().split('T')[0];
+  saveState(state);
+}
+if (!state.weights) state.weights = [];
+if (!state.measures) state.measures = [];
+if (!state.wellness) state.wellness = [];
+if (!state.journal) state.journal = [];
+if (!state.checklists) state.checklists = {};
+
+// ── PROGRAMME 30 JOURS ──────────────────────────────
+const PROGRAM = [
+  // Phase 1 - Reconnexion (J1-10)
+  { day:1,  phase:1, title:"Fessiers + Ventre profond", focus:"fessiers", icon:"🍑", energy:"douce", dur:"12–30 min",
+    short:["Respiration diaphragmatique ×10", "Pelvic tilt ×10", "Glute bridge ×10"],
+    normal:["Respiration diaphragmatique ×15", "Pelvic tilt ×12", "Glute bridge 3×12", "Clamshell 2×12", "Heel taps ×20"],
+    full:["Échauffement respiration ×15", "Pelvic tilt ×15", "Glute bridge 3×15", "Clamshell 3×12", "Donkey kick lent 2×12", "Heel taps 2×20", "Étirement fessier 2×30s"] },
+  { day:2,  phase:1, title:"Mobilité & Marche douce", focus:"cardio", icon:"🚶", energy:"douce",  dur:"15–45 min",
+    short:["Cat-cow ×10", "Marche 10 min"],
+    normal:["Cat-cow ×12", "Child pose 3×30s", "Étirement fléchisseurs ×30s", "Marche 20–25 min"],
+    full:["Cat-cow ×15", "Child pose 3×40s", "Open book doux ×8", "Marche 35–45 min", "Étirements post-marche"] },
+  { day:3,  phase:1, title:"Dos + Posture douce", focus:"dos", icon:"💙", energy:"douce", dur:"12–30 min",
+    short:["Cat-cow ×10", "Wall angels ×8", "Posture reset mur"],
+    normal:["Cat-cow ×12", "Wall angels 2×10", "Row élastique 2×12", "Scapular retraction 2×12", "Posture reset mur"],
+    full:["Cat-cow ×15", "Wall angels 3×10", "Row élastique 3×12", "Face pull élastique 2×15", "Scapular retraction 2×15", "Extension thoracique ballon 2×10s"] },
+  { day:4,  phase:1, title:"Pilates doux", focus:"ventre", icon:"🌿", energy:"très douce", dur:"10–25 min",
+    short:["Respiration diaphragmatique ×10", "Heel taps ×15", "Pelvic tilt ×10"],
+    normal:["Respiration ×15", "Pelvic tilt ×12", "Bird-dog lent 2×8 côté", "Heel taps 2×20", "Dead bug simplifié 2×6"],
+    full:["Respiration ×15", "Pelvic tilt ×15", "Bird-dog 3×10", "Heel taps 2×20", "Dead bug simplifié 3×8", "Gainage mural 3×20s", "Relaxation guidée 5 min"] },
+  { day:5,  phase:1, title:"Fessiers + Jambes douces", focus:"fessiers", icon:"🍑", energy:"légère", dur:"15–35 min",
+    short:["Glute bridge ×12", "Squat vers chaise ×10", "Abduction allongée ×10"],
+    normal:["Glute bridge 3×12", "Squat vers chaise 2×12", "Abduction allongée 2×12", "Fire hydrant 2×10", "Étirement fessier"],
+    full:["Glute bridge 3×15", "Squat vers chaise 3×15", "Abduction allongée 3×12", "Donkey kick 2×12", "Fire hydrant 2×12", "Lateral band walk 2×15", "Étirements 5 min"] },
+  { day:6,  phase:1, title:"Sortie marche / Vélo doux", focus:"cardio", icon:"🌤", energy:"douce", dur:"20–45 min",
+    short:["Marche 15 min à ton rythme"],
+    normal:["Marche 25–30 min ou vélo doux 20 min"],
+    full:["Marche 40–45 min avec bébé, ou vélo tranquille, ou sortie plaisir"] },
+  { day:7,  phase:1, title:"Reset doux — Récupération", focus:"mobilité", icon:"🧘", energy:"très douce", dur:"8–20 min",
+    short:["Respiration ×10", "Cat-cow ×8", "Étirement global 5 min"],
+    normal:["Respiration ×12", "Cat-cow ×10", "Child pose 3×30s", "Rotation thoracique douce ×8", "Étirement fessier ×30s"],
+    full:["Respiration ×15", "Cat-cow ×12", "Child pose ×40s", "Open book doux ×8", "Étirement fléchisseurs ×40s", "Relaxation 5–8 min"] },
+  // Phase 1 suite (J8-10) - un peu plus de volume
+  { day:8,  phase:1, title:"Fessiers + Transverse", focus:"fessiers", icon:"🍑", energy:"légère", dur:"15–30 min",
+    short:["Glute bridge ×12", "Clamshell ×12", "Pelvic tilt ×10"],
+    normal:["Glute bridge 3×14", "Clamshell 3×12", "Bird-dog 2×10", "Pelvic tilt ×12"],
+    full:["Glute bridge 3×15", "Clamshell 3×14", "Bird-dog 3×10", "Dead bug 2×8", "Heel taps 2×20", "Étirements"] },
+  { day:9,  phase:1, title:"Marche progressive", focus:"cardio", icon:"🚶", energy:"douce", dur:"20–40 min",
+    short:["Marche 15 min"],
+    normal:["Marche 25 min + mobilité dos 10 min"],
+    full:["Marche 35 min à allure légèrement plus soutenue + étirements"] },
+  { day:10, phase:1, title:"Bilan Phase 1 — Récupération", focus:"mobilité", icon:"🌟", energy:"très douce", dur:"15–25 min",
+    short:["Respiration + mobilité douce 10 min"],
+    normal:["Pilates très doux complet : respiration, pelvic tilt, cat-cow, bird-dog, étirements"],
+    full:["Séance récap douce : tous les exercices de la semaine en douceur + relaxation"] },
+  // Phase 2 - Renforcement (J11-20)
+  { day:11, phase:2, title:"Fessiers renforcés", focus:"fessiers", icon:"🍑", energy:"modérée", dur:"20–35 min",
+    short:["Glute bridge mini-band ×12", "Clamshell ×12", "Donkey kick ×10"],
+    normal:["Glute bridge mini-band 3×14", "Clamshell 3×14", "Donkey kick 2×12", "Lateral band walk 2×15"],
+    full:["Glute bridge mini-band 3×16", "Hip thrust canapé 3×12", "Clamshell 3×14", "Donkey kick 3×12", "Lateral band walk 3×15", "Étirements"] },
+  { day:12, phase:2, title:"Cardio low impact + Mobilité", focus:"cardio", icon:"🚶", energy:"modérée", dur:"25–45 min",
+    short:["Step touch 10 min", "Mobilité dos 10 min"],
+    normal:["Step touch 15 min + marche 15 min"],
+    full:["Vélo doux 30 min ou marche rapide 35 min + étirements"] },
+  { day:13, phase:2, title:"Dos + Haut du corps doux", focus:"dos", icon:"💙", energy:"modérée", dur:"20–30 min",
+    short:["Row élastique 2×12", "Wall angels ×10", "Cat-cow ×10"],
+    normal:["Row élastique 3×14", "Face pull 3×15", "Wall angels 2×12", "Scapular retraction 2×15"],
+    full:["Row élastique 3×15", "Face pull 3×15", "Wall angels 3×12", "Scapular retraction 3×15", "Extension thoracique 2×10", "Gainage mural 3×25s"] },
+  { day:14, phase:2, title:"Pilates + Ventre profond", focus:"ventre", icon:"🌿", energy:"douce", dur:"20–30 min",
+    short:["Respiration ×15", "Bird-dog ×10", "Heel taps ×20"],
+    normal:["Respiration ×15", "Bird-dog 3×12", "Dead bug 2×10", "Pallof press 2×10", "Heel taps 2×20"],
+    full:["Respiration ×15", "Bird-dog 3×12", "Dead bug 3×10", "Pallof press 3×12", "Gainage mural 3×30s", "Side plank genoux 2×20s", "Relaxation"] },
+  { day:15, phase:2, title:"Bas du corps complet", focus:"fessiers", icon:"🍑", energy:"modérée", dur:"25–40 min",
+    short:["Squat chaise ×12", "Glute bridge ×14", "Abduction ×12"],
+    normal:["Box squat 3×14", "Glute bridge mini-band 3×14", "Abduction 3×12", "Sit-to-stand 2×12"],
+    full:["Box squat 3×15", "Glute bridge 3×16", "RDL léger 3×12", "Abduction 3×14", "Sit-to-stand 2×15", "Lateral walk 2×20", "Étirements"] },
+  { day:16, phase:2, title:"Marche soutenue", focus:"cardio", icon:"🌤", energy:"modérée", dur:"25–45 min",
+    short:["Marche 20 min"],
+    normal:["Marche 30 min avec quelques intervalles de marche rapide (2 min vite / 3 min normal)"],
+    full:["Marche 40 min avec intervalles + mobilité 10 min"] },
+  { day:17, phase:2, title:"Renforcement global doux", focus:"dos", icon:"💙", energy:"modérée", dur:"25–35 min",
+    short:["Cat-cow ×10", "Row élastique ×12", "Glute bridge ×12"],
+    normal:["Circuit : cat-cow, row, glute bridge, clamshell, bird-dog — 2 tours"],
+    full:["Circuit complet 3 tours avec tous les exercices fondamentaux"] },
+  { day:18, phase:2, title:"Yoga doux & Mobilité", focus:"mobilité", icon:"🧘", energy:"douce", dur:"20–30 min",
+    short:["Child pose ×30s", "Cat-cow ×10", "Étirement fessier"],
+    normal:["Child pose, cat-cow, chien tête en bas (si OK), rotation thoracique, étirement fléchisseurs, relaxation"],
+    full:["Séance yoga complète : tous les postures douces + relaxation guidée 8 min"] },
+  { day:19, phase:2, title:"Fessiers + Jambes Phase 2", focus:"fessiers", icon:"🍑", energy:"modérée", dur:"25–35 min",
+    short:["Hip thrust canapé ×12", "Clamshell ×12", "Donkey kick ×12"],
+    normal:["Hip thrust 3×14", "Clamshell 3×14", "Donkey kick 2×14", "Lateral walk 2×20"],
+    full:["Hip thrust 3×15", "Box squat 3×14", "Clamshell 3×15", "Donkey kick 3×14", "RDL 2×12", "Lateral walk 3×20"] },
+  { day:20, phase:2, title:"Bilan Phase 2 — Active rest", focus:"mobilité", icon:"🌟", energy:"légère", dur:"15–30 min",
+    short:["Récupération active 15 min : mobilité, respiration"],
+    normal:["Marche douce 20 min + étirements complets"],
+    full:["Sortie bonne humeur + mobilité complète + bilan ressenti"] },
+  // Phase 3 - Transformation (J21-30)
+  { day:21, phase:3, title:"Fessiers — Intensité douce+", focus:"fessiers", icon:"🍑", energy:"modérée+", dur:"30–45 min",
+    short:["Hip thrust ×15", "Glute bridge mini-band ×15", "Lateral walk ×20"],
+    normal:["Hip thrust 3×16", "Box squat 3×15", "RDL 3×12", "Lateral walk 3×20", "Donkey kick 3×14"],
+    full:["Circuit fessiers complet 3 tours + cardio step touch 10 min + étirements"] },
+  { day:22, phase:3, title:"Cardio progressif", focus:"cardio", icon:"🚶", energy:"modérée", dur:"30–45 min",
+    short:["Marche rapide 20 min"],
+    normal:["Marche rapide 30 min avec intervalles 3 min vite / 2 min normal"],
+    full:["Vélo 35 min ou marche rapide 40 min + mobilité"] },
+  { day:23, phase:3, title:"Dos + Gainage — Force", focus:"dos", icon:"💙", energy:"modérée", dur:"25–40 min",
+    short:["Row élastique ×15", "Gainage mural ×30s", "Face pull ×15"],
+    normal:["Row 3×15", "Face pull 3×15", "Gainage mural 3×35s", "Pallof press 3×12", "Wall angels 3×12"],
+    full:["Circuit dos + gainage 3 tours + extension thoracique + side plank genoux + relaxation"] },
+  { day:24, phase:3, title:"Pilates avancé doux", focus:"ventre", icon:"🌿", energy:"modérée", dur:"25–35 min",
+    short:["Bird-dog ×12", "Dead bug ×10", "Pallof press ×12"],
+    normal:["Bird-dog 3×12", "Dead bug 3×10", "Pallof press 3×14", "Side plank genoux 3×25s", "Heel taps 2×25"],
+    full:["Séance Pilates complète : tous les exercices profonds, gainage, ventre, respiration + relaxation"] },
+  { day:25, phase:3, title:"Bas du corps — Force douce", focus:"fessiers", icon:"🍑", energy:"modérée+", dur:"30–40 min",
+    short:["Box squat ×14", "Glute bridge ×16", "Donkey kick ×14"],
+    normal:["Box squat 3×15", "Hip thrust 3×16", "RDL haltères légers 3×12", "Lateral walk 3×20"],
+    full:["Circuit bas du corps complet avec mini-band + step touch cardio 12 min + étirements"] },
+  { day:26, phase:3, title:"Sortie active — Plaisir", focus:"cardio", icon:"🌤", energy:"douce", dur:"30–60 min",
+    short:["Marche 25 min"],
+    normal:["Balade 40 min avec bébé, vélo, ou activité plaisir"],
+    full:["Grande sortie 50–60 min, énergie au max"] },
+  { day:27, phase:3, title:"Circuit complet doux", focus:"fessiers", icon:"💪", energy:"modérée", dur:"30–45 min",
+    short:["3 exercices fessiers + 3 ventre profond"],
+    normal:["Circuit : glute bridge, bird-dog, row, squat, pallof press — 2 tours"],
+    full:["Circuit complet 3 tours : bas du corps + dos + gainage + cardio step 10 min"] },
+  { day:28, phase:3, title:"Récupération active & Yoga", focus:"mobilité", icon:"🧘", energy:"douce", dur:"20–35 min",
+    short:["Mobilité douce 15 min"],
+    normal:["Yoga doux complet + relaxation 8 min"],
+    full:["Séance relaxation + mobilité + respiration : tu as bien travaillé ✨"] },
+  { day:29, phase:3, title:"Fessiers — Avant-dernière séance", focus:"fessiers", icon:"🍑", energy:"modérée", dur:"30–40 min",
+    short:["Tes exercices fessiers préférés × 3 séries"],
+    normal:["Hip thrust 3×16, clamshell 3×15, RDL 3×12, lateral walk 3×20"],
+    full:["Ta meilleure séance fessiers + gainage + cardio doux + fierté !"] },
+  { day:30, phase:3, title:"🎉 Jour 30 — Célébration !", focus:"mobilité", icon:"🌟", energy:"selon toi", dur:"selon toi",
+    short:["Ce que tu veux : respiration, marche, ou repos total — tu as gagné !"],
+    normal:["Séance plaisir : tes exercices favoris, une marche, du yoga... ce qui te fait du bien"],
+    full:["Récap tout doux de tes 30 jours : mesures finales, photo, journal de bilan, fierté maximale 🥰"] },
+];
+
+// ── PLAN SEMAINE TYPE ────────────────────────────────
+const WEEK_PLAN = [
+  { day:"Lundi", focus:"Fessiers + Ventre profond", short:"12 min", full:"30 min", color:"terra" },
+  { day:"Mardi", focus:"Marche / Vélo doux + Mobilité", short:"15 min", full:"30–45 min", color:"sage" },
+  { day:"Mercredi", focus:"Dos + Posture + Bras doux", short:"12 min", full:"25–30 min", color:"blue" },
+  { day:"Jeudi", focus:"Pilates doux / Yoga doux", short:"10 min", full:"25 min", color:"rose" },
+  { day:"Vendredi", focus:"Bas du corps + Fessiers", short:"15 min", full:"35 min", color:"terra" },
+  { day:"Samedi", focus:"Sortie marche / Vélo / Maison", short:"20 min", full:"45 min", color:"sage" },
+  { day:"Dimanche", focus:"Reset doux — Mobilité & Récup", short:"8 min", full:"20 min", color:"cream" },
+];
+
+// ── EXERCICES ─────────────────────────────────────────────────
+const EXERCISES = [
+  {
+    name: "Respiration diaphragmatique", cat: "ventre", level: "facile", mat: "Tapis",
+    muscles: ["Diaphragme","Transverse","Plancher pelvien"],
+    why: "Base de tout programme post-partum. Réactive la connexion cerveau-ventre, réduit la pression intra-abdominale, prépare le gainage profond.",
+    steps: [
+      "Allonge-toi sur le dos, genoux fléchis, pieds à plat.",
+      "Place une main sur le ventre, l'autre sur la poitrine.",
+      "Inspire doucement par le nez : le ventre se soulève doucement, la poitrine reste quasiment immobile.",
+      "À l'expiration, le ventre revient vers la colonne, doucement.",
+      "Pas de forçage. Juste une observation au début."
+    ],
+    feel_good: "Ventre qui se soulève à l'inspiration. Détente progressive. Calme.",
+    feel_bad: "Étourdissement → respire plus doucement. Douleur → arrête.",
+    sets: "3 séries × 10 respirations", reps: "10 respirations", rest: "30s",
+    easier: "Commence en position semi-allongée avec la tête surélevée.",
+    harder: "Ajoute un engagement doux du transverse à l'expiration.",
+    avoid: "Si vertige ou sensation d'oppression thoracique."
+  },
+  {
+    name: "Pelvic Tilt", cat: "ventre", level: "facile", mat: "Tapis",
+    muscles: ["Transverse","Fessiers","Lombaires","Plancher pelvien"],
+    why: "Réapprend au bassin à bouger correctement. Soulage les douleurs lombaires, reconnecte le plancher pelvien, prépare le glute bridge.",
+    steps: [
+      "Allonge-toi sur le dos, genoux fléchis, pieds à plat, bras le long du corps.",
+      "Expire et appuie doucement le bas du dos contre le sol (bascule du bassin vers l'arrière).",
+      "Tiens 2–3 secondes en respirant.",
+      "Relâche et reviens en position neutre.",
+      "Mouvement minuscule et contrôlé. Pas de contraction brusque."
+    ],
+    feel_good: "Légère contraction dans le bas-ventre et les fessiers. Soulagement lombaire.",
+    feel_bad: "Douleur lombaire → réduis l'amplitude. Douleur cicatrice → arrête.",
+    sets: "3 × 12", reps: "12 répétitions", rest: "30s",
+    easier: "Commence par juste observer la position neutre du bassin sans forcer le mouvement.",
+    harder: "Ajoute une expiration guidée avec engagement transverse.",
+    avoid: "Douleur cicatrice ou pression pelvienne."
+  },
+  {
+    name: "Glute Bridge", cat: "fessiers", level: "facile", mat: "Tapis",
+    muscles: ["Grand fessier","Moyen fessier","Ischio-jambiers","Transverse"],
+    why: "Exercice roi pour les fessiers en post-partum. Zéro impact, renforce le grand fessier, améliore la stabilité du bassin, soulage les lombaires.",
+    steps: [
+      "Allonge-toi sur le dos, genoux fléchis à 90°, pieds à plat écartés largeur de hanches.",
+      "Expire et engage légèrement le ventre (transverse).",
+      "Soulève le bassin en serrant les fessiers. Monte jusqu'à former une ligne épaules-hanches-genoux.",
+      "Tiens 2–3 secondes en haut. Fessiers serrés.",
+      "Descends lentement, vertèbre par vertèbre. Relâche complètement en bas avant de remonter."
+    ],
+    feel_good: "Fessiers qui travaillent. Pas de douleur lombaire. Le ventre reste plat.",
+    feel_bad: "Douleur lombaire → réduis la hauteur. Crampes aux ischio → pieds plus proches.",
+    sets: "3 × 12–15", reps: "12–15 répétitions", rest: "45s",
+    easier: "Ne monte qu'à mi-hauteur. Prends tout ton temps.",
+    harder: "Ajoute un mini-band au-dessus des genoux. Pause 3s en haut.",
+    avoid: "Sensation de lourdeur pelvienne ou douleur de cicatrice."
+  },
+  {
+    name: "Glute Bridge avec Mini-Band", cat: "fessiers", level: "moyen", mat: "Tapis + Mini-band",
+    muscles: ["Grand fessier","Moyen fessier","Abducteurs"],
+    why: "Ajoute une résistance sur le moyen fessier (stabilité du bassin, hanches). Essentiel pour la posture et éviter les douleurs de dos.",
+    steps: [
+      "Place le mini-band juste au-dessus des genoux.",
+      "Position de départ identique au glute bridge classique.",
+      "Pousse doucement les genoux vers l'extérieur contre la résistance du band pendant tout l'exercice.",
+      "Soulève le bassin normalement.",
+      "Ne laisse pas les genoux tomber vers l'intérieur."
+    ],
+    feel_good: "Brûlure sur le côté des fessiers (moyen fessier). Bonne chose !",
+    feel_bad: "Douleur genou → retirer le band ou utiliser un band plus souple.",
+    sets: "3 × 12–16", reps: "12–16", rest: "45s",
+    easier: "Glute bridge sans band d'abord.",
+    harder: "Hip thrust sur canapé avec band.",
+    avoid: "Inconfort articulaire genou."
+  },
+  {
+    name: "Clamshell", cat: "fessiers", level: "facile", mat: "Tapis",
+    muscles: ["Moyen fessier","Piriforme","Rotateurs externes"],
+    why: "Renforce le moyen fessier qui stabilise le bassin et les hanches. Très important pour la scoliose légère et les douleurs de dos.",
+    steps: [
+      "Allonge-toi sur le côté, hanches et genoux fléchis à 45°, pieds superposés.",
+      "Garde les hanches stables, ne les laisse pas basculer en arrière.",
+      "Soulève le genou supérieur en gardant les pieds joints, comme une coquillage qui s'ouvre.",
+      "Arrête quand tu sens la hanche basculer.",
+      "Reviens lentement. Ne laisse pas tomber le genou."
+    ],
+    feel_good: "Brûlure externe de la fesse supérieure. Hanche stable.",
+    feel_bad: "Douleur hanche ou dos → réduis l'amplitude.",
+    sets: "3 × 12 chaque côté", reps: "12 de chaque côté", rest: "30s",
+    easier: "Range of motion plus petite. Très lent.",
+    harder: "Mini-band au-dessus des genoux.",
+    avoid: "Douleur de hanche ou de sacrum."
+  },
+  {
+    name: "Bird-Dog lent", cat: "ventre", level: "facile", mat: "Tapis",
+    muscles: ["Transverse","Multifides","Fessiers","Épaules"],
+    why: "Anti-rotation par excellence. Renforce le gainage profond et les muscles stabilisateurs du dos sans pression sur la colonne.",
+    steps: [
+      "À quatre pattes, poignets sous épaules, genoux sous hanches.",
+      "Dos plat, regard vers le bas (nuque dans le prolongement de la colonne).",
+      "Expire et engage légèrement le transverse.",
+      "Étends simultanément un bras en avant et la jambe opposée en arrière. LENTEMENT.",
+      "Tiens 3 secondes sans basculer le bassin. Reviens lentement.",
+      "Alterne les côtés. Qualité > quantité."
+    ],
+    feel_good: "Stabilité centrale. Travail doux dans le dos et les fessiers.",
+    feel_bad: "Douleur lombaire → réduis l'amplitude (juste le bras OU juste la jambe au début).",
+    sets: "3 × 8 chaque côté", reps: "8 chaque côté", rest: "45s",
+    easier: "Commence par juste étendre la jambe, sans bouger le bras.",
+    harder: "Ajoute une pause de 5s. Mouvement encore plus lent.",
+    avoid: "Douleur lombaire, douleur cicatrice, douleur d'épaule."
+  },
+  {
+    name: "Dead Bug simplifié", cat: "ventre", level: "moyen", mat: "Tapis",
+    muscles: ["Transverse","Rectus abdominis","Psoas","Stabilisateurs"],
+    why: "Renforce le gainage profond sans pression sur la colonne. Meilleur que les crunchs en post-partum. Améliore la coordination et la stabilité centrale.",
+    steps: [
+      "Allonge-toi sur le dos. Genoux fléchis à 90° en l'air, tibias parallèles au sol.",
+      "Bras tendus vers le plafond.",
+      "Expire, appuie le bas du dos contre le sol.",
+      "Descends UN pied vers le sol (talon ne touche pas) en allongeant le bras OPPOSÉ.",
+      "Reviens. Change de côté. Le bas du dos ne décolle JAMAIS du sol."
+    ],
+    feel_good: "Travail dans le bas-ventre. Dos qui reste collé au sol.",
+    feel_bad: "Le dos décolle → réduis l'amplitude (descends moins le pied).",
+    sets: "2–3 × 6–8 chaque côté", reps: "6–8 côté", rest: "45s",
+    easier: "Juste les jambes, sans bouger les bras. Ou juste les bras.",
+    harder: "Étends la jambe complètement tendue (si dos tient).",
+    avoid: "Le bas du dos qui se creuse. Diastasis important non évalué."
+  },
+  {
+    name: "Cat-Cow", cat: "dos", level: "facile", mat: "Tapis",
+    muscles: ["Colonne vertébrale","Multifides","Abdominaux","Épaules"],
+    why: "Mobilité du rachis, soulagement des tensions de dos, lubrification articulaire. Parfait pour la scoliose légère et les douleurs matinales.",
+    steps: [
+      "À quatre pattes, poignets sous épaules, genoux sous hanches.",
+      "CAT (dos rond) : expire, arrondis le dos vers le plafond, tête vers le bas, bassin vers l'intérieur.",
+      "COW (dos creux) : inspire, descends le ventre vers le sol, regarde légèrement en avant, bassin vers l'extérieur.",
+      "Enchaîne les deux mouvements lentement.",
+      "Écoute chaque vertèbre. Ne force jamais."
+    ],
+    feel_good: "Soulagement dans tout le dos. Mobilité agréable.",
+    feel_bad: "Douleur lombaire intense → limiter à la mobilité thoracique uniquement.",
+    sets: "3 × 10–12 cycles", reps: "10–12 cycles", rest: "30s",
+    easier: "Amplitude très réduite, juste observer le mouvement.",
+    harder: "Ajoute une pause de 3s à chaque extrémité.",
+    avoid: "Douleur aiguë lombaire ou cervicale."
+  },
+  {
+    name: "Row avec élastique", cat: "dos", level: "facile", mat: "Élastique",
+    muscles: ["Grand dorsal","Rhomboïdes","Trapèze moyen","Biceps"],
+    why: "Renforce le haut du dos, améliore la posture, contrebalance les tensions liées à l'allaitement et au port du bébé.",
+    steps: [
+      "Assise sur une chaise ou debout, fixe l'élastique à hauteur de poitrine (porte, meuble stable).",
+      "Saisit les deux extrémités, bras tendus, dos droit.",
+      "Tire les coudes vers l'arrière en serrant les omoplates.",
+      "Les coudes restent près du corps. Tiens 2s. Reviens lentement.",
+      "Pas de balancement du buste."
+    ],
+    feel_good: "Travail entre les omoplates. Sensation d'ouverture de poitrine.",
+    feel_bad: "Douleur d'épaule → vérifier la hauteur de fixation.",
+    sets: "3 × 12–15", reps: "12–15", rest: "45s",
+    easier: "Élastique moins résistant.",
+    harder: "Pause 3s en position contractée. Élastique plus résistant.",
+    avoid: "Douleur d'épaule ou de cou."
+  },
+  {
+    name: "Wall Angels", cat: "dos", level: "facile", mat: "Mur",
+    muscles: ["Trapèze moyen","Rhomboïdes","Dentelé antérieur","Épaules"],
+    why: "Corrige la posture en cyphose (dos voûté) très fréquente pendant l'allaitement. Améliore la mobilité d'épaule.",
+    steps: [
+      "Dos contre un mur, pieds légèrement avancés, tête, dos, fesses et bras collés au mur.",
+      "Bras en W (coudes à 90°, paumes vers l'avant).",
+      "Glisse les bras vers le haut en gardant contact avec le mur.",
+      "Remonte aussi loin que possible sans décoller. Reviens en W.",
+      "Lenteur totale. Reste en contact avec le mur."
+    ],
+    feel_good: "Étirement dans les épaules, activation entre les omoplates.",
+    feel_bad: "Tu ne peux pas garder le contact → réduis l'amplitude.",
+    sets: "3 × 10", reps: "10", rest: "30s",
+    easier: "Commence avec les bras en L seulement.",
+    harder: "Bandes de résistance légères aux poignets.",
+    avoid: "Douleur cervicale ou d'épaule."
+  },
+  {
+    name: "Donkey Kick lent", cat: "fessiers", level: "facile", mat: "Tapis",
+    muscles: ["Grand fessier","Ischio-jambiers","Stabilisateurs du tronc"],
+    why: "Isole le grand fessier sans surcharger le bas du dos. Excellent pour construire la rondeur et la force des fessiers.",
+    steps: [
+      "À quatre pattes, dos neutre (ni trop creux ni trop rond).",
+      "Garde le genou fléchi à 90°.",
+      "Soulève UN pied vers le plafond en serrant le fessier.",
+      "La hanche ne monte pas plus que l'épaule.",
+      "Contrôle la descente. Ne pose pas le pied entre les répétitions si possible."
+    ],
+    feel_good: "Brûlure dans le fessier. Le dos reste stable.",
+    feel_bad: "Douleur lombaire → réduire la hauteur de la jambe.",
+    sets: "2–3 × 12 chaque côté", reps: "12 côté", rest: "30s",
+    easier: "Amplitude réduite, très lent.",
+    harder: "Bande de résistance à la cheville.",
+    avoid: "Douleur lombaire ou du poignet."
+  },
+  {
+    name: "Squat vers chaise (Box Squat)", cat: "fessiers", level: "facile", mat: "Chaise",
+    muscles: ["Quadriceps","Grand fessier","Ischio-jambiers","Gainage"],
+    why: "Renforce tout le bas du corps sans impact. La chaise permet de contrôler la profondeur et de ne pas avoir peur de \"tomber\".",
+    steps: [
+      "Debout devant une chaise, pieds largeur de hanches, orteils légèrement ouverts.",
+      "Bras tendus devant toi pour l'équilibre.",
+      "Descends en reculant les fesses comme pour t'asseoir. LENTEMENT (3s de descente).",
+      "Touche la chaise (ne t'y assois pas) et remonte en serrant les fessiers.",
+      "Genoux dans l'axe des orteils. Dos droit."
+    ],
+    feel_good: "Travail dans les cuisses et les fessiers. Pas de douleur de genou.",
+    feel_bad: "Genoux qui rentrent → écartez plus les orteils, pensez à \"pousser les genoux\" vers l'extérieur.",
+    sets: "3 × 12–15", reps: "12–15", rest: "45s",
+    easier: "Chaise plus haute (ou ajouter un coussin).",
+    harder: "Descente plus lente (5s). Haltères légers.",
+    avoid: "Douleur de genou ou de hanche."
+  },
+  {
+    name: "Romanian Deadlift léger", cat: "fessiers", level: "moyen", mat: "Haltères légers",
+    muscles: ["Ischio-jambiers","Grand fessier","Lombaires","Gainage"],
+    why: "Renforce la chaîne postérieure (fessiers + ischio) avec un mouvement fonctionnel doux. Excellent pour la posture et la stabilité lombaire.",
+    steps: [
+      "Debout, haltères légers devant les cuisses, dos droit.",
+      "Pousse les hanches vers l'arrière en gardant les haltères proches des jambes.",
+      "Descends jusqu'à sentir un étirement dans l'arrière des cuisses (mi-tibia maximum).",
+      "Remonte en contractant les fessiers. Dos plat TOUJOURS.",
+      "Jambes quasi tendues mais genoux non verrouillés."
+    ],
+    feel_good: "Étirement des ischio. Travail des fessiers. Dos stable.",
+    feel_bad: "Douleur lombaire → limite la descente, augmente la flexion des genoux.",
+    sets: "3 × 10–12", reps: "10–12", rest: "60s",
+    easier: "Sans haltères d'abord, juste le mouvement de bascule.",
+    harder: "Augmente le poids légèrement.",
+    avoid: "Si douleur lombaire ou douleur d'ischio."
+  },
+  {
+    name: "Marche active", cat: "cardio", level: "facile", mat: "Dehors ou maison",
+    muscles: ["Tout le corps","Cardio","Mental"],
+    why: "Meilleur cardio doux post-partum. Brûle des graisses sans impact, améliore l'humeur (surtout avec bébé en poussette), augmente progressivement l'endurance.",
+    steps: [
+      "Commence par ton rythme confortable.",
+      "Bras légèrement actifs (balancements naturels).",
+      "Dos droit, regard en avant, abdos légèrement engagés.",
+      "Augmente progressivement le rythme si possible.",
+      "Hydrate-toi avant et après."
+    ],
+    feel_good: "Légère accélération du cœur. Énergie qui monte.",
+    feel_bad: "Essoufflement → ralentis. Douleur → arrête.",
+    sets: "1 session", reps: "15–45 min selon le jour", rest: "—",
+    easier: "10 min autour de la maison.",
+    harder: "Intervalles : 2 min vite / 3 min normal.",
+    avoid: "Ne jamais forcer si fatigue extrême ou douleur lombaire forte."
+  },
+  {
+    name: "Step Touch", cat: "cardio", level: "facile", mat: "Espace libre",
+    muscles: ["Cardio bas impact","Jambes","Coordination douce"],
+    why: "Cardio sans impact. Idéal pour les jours où on veut bouger sans sauter. Peut se faire silencieusement pendant la sieste du bébé.",
+    steps: [
+      "Debout, espace libre devant toi.",
+      "Pas de côté droit, ramène le pied gauche.",
+      "Pas de côté gauche, ramène le pied droit.",
+      "Bras qui accompagnent naturellement.",
+      "Augmente la cadence progressivement si tu veux."
+    ],
+    feel_good: "Chaleur légère, respiration qui s'accélère doucement.",
+    feel_bad: "Vertige → pause. Douleur de genou → arrête.",
+    sets: "3–5 × 3 min", reps: "3 min de bloc", rest: "1 min entre blocs",
+    easier: "Très lent, sans mouvement de bras.",
+    harder: "Ajouter bras au-dessus de la tête ou légère élévation des genoux.",
+    avoid: "Jamais si douleur articulaire ou sensation de lourdeur pelvienne."
+  },
+  {
+    name: "Posture de l'enfant modifiée", cat: "yoga", level: "facile", mat: "Tapis",
+    muscles: ["Lombaires","Hanches","Épaules","Détente générale"],
+    why: "Étirement doux du dos, détente du système nerveux, posture de récupération. Parfaite après n'importe quelle séance ou en cas de fatigue.",
+    steps: [
+      "À genoux, grands orteils qui se touchent, genoux écartés (largeur des hanches).",
+      "Assieds-toi sur les talons si possible (ou place un coussin sous les fesses).",
+      "Avance les bras devant toi et pose le front au sol (ou sur un coussin).",
+      "Respire profondément. Laisse le dos s'allonger.",
+      "Reste 30 secondes à 2 minutes."
+    ],
+    feel_good: "Soulagement dans le bas du dos. Détente complète.",
+    feel_bad: "Inconfort cicatrice → modifie l'angle. Douleur genou → place un coussin.",
+    sets: "2–3 × 30–60s", reps: "30–60 secondes", rest: "—",
+    easier: "Bras le long du corps. Coussin sous le buste.",
+    harder: "Bras en avant, étirement des épaules.",
+    avoid: "Si pression abdominale gênante ou douleur de cicatrice."
+  },
+  {
+    name: "Rotation thoracique douce (Open Book)", cat: "dos", level: "facile", mat: "Tapis",
+    muscles: ["Thorax","Colonne thoracique","Épaules","Intercostaux"],
+    why: "Ouvre la cage thoracique, soulage les tensions dues à l'allaitement, améliore la mobilité de la scoliose légère sans forcer.",
+    steps: [
+      "Allonge-toi sur le côté, hanches et genoux fléchis à 90°.",
+      "Bras tendus devant toi, paumes jointes.",
+      "Soulève le bras supérieur vers le plafond et laisse-le aller vers l'arrière en suivant.",
+      "Le regard suit la main. La tête peut tourner.",
+      "Ne force PAS. Juste le poids du bras. Reviens lentement."
+    ],
+    feel_good: "Ouverture dans la poitrine et le dos. Soulagement thoracique.",
+    feel_bad: "Douleur lombaire → fixe les genoux avec un coussin entre eux.",
+    sets: "2–3 × 8 chaque côté", reps: "8 de chaque côté", rest: "30s",
+    easier: "Amplitude très réduite, juste vers le plafond.",
+    harder: "Respiration guidée à chaque rotation.",
+    avoid: "Ne jamais forcer la rotation. Douleur thoracique → arrête."
+  },
+  {
+    name: "Gainage mural", cat: "ventre", level: "facile", mat: "Mur",
+    muscles: ["Transverse","Multifides","Gainage profond"],
+    why: "Alternative sécurisée à la planche classique. Permet d'activer le gainage profond sans pression sur les abdominaux superficiels.",
+    steps: [
+      "Debout face à un mur, mains à hauteur d'épaules sur le mur.",
+      "Recule les pieds jusqu'à être en diagonale (~45°).",
+      "Expire doucement et engage le transverse (ventre rentré très légèrement).",
+      "Corps aligné des talons à la tête. Pas de cambure.",
+      "Tiens sans retenir ta respiration."
+    ],
+    feel_good: "Légère activation dans le centre du corps. Facilement toléré.",
+    feel_bad: "Douleur dans le bas du dos → rapprocher les pieds du mur.",
+    sets: "3 × 20–30s", reps: "20–30 secondes", rest: "45s",
+    easier: "Plus près du mur (angle plus vertical).",
+    harder: "Plus loin du mur. Plus longtemps.",
+    avoid: "Douleur lombaire ou pelvienne."
+  },
+];
+
+// ── CHECKLIST ITEMS ──────────────────────────────────
+const CHECKLIST_ITEMS = [
+  { id:"seance", label:"Séance faite", emoji:"💪" },
+  { id:"steps", label:"Objectif de pas", emoji:"👟" },
+  { id:"water", label:"Eau suffisante", emoji:"💧" },
+  { id:"protein", label:"Protéines au rendez-vous", emoji:"🥚" },
+  { id:"breath", label:"Respiration / gainage profond", emoji:"🌬" },
+  { id:"mood", label:"Humeur positive", emoji:"💚" },
+  { id:"back", label:"Dos OK aujourd'hui", emoji:"🌸" },
+  { id:"sleep", label:"Sommeil récupérateur", emoji:"😴" },
+  { id:"nursing", label:"Allaitement OK", emoji:"🤱" },
+];
+
+// ── QUOTES ──────────────────────────────────────────
+const QUOTES = [
+  '"Aujourd\'hui, on fait simple."',
+  '"Ton corps a porté la vie, on le renforce avec respect."',
+  '"Pas besoin de souffrir pour progresser."',
+  '"On cherche la constance, pas la perfection."',
+  '"Chaque marche compte."',
+  '"La priorité : te sentir mieux dans ton corps."',
+  '"5 minutes aujourd\'hui valent mieux que rien."',
+  '"La version courte suffit pour garder le rythme."',
+  '"Tu construis quelque chose de durable."',
+  '"Sois fière de chaque petit pas."',
+  '"Le repos fait partie du programme."',
+  '"Tes fessiers te remercient 🍑"',
+  '"Respire. C\'est déjà du sport."',
+  '"On ne cherche pas la perfection, on cherche le fil."',
+  '"30 jours, un jour à la fois."',
+];
+
+// ══════════════════════════════════════
+// NAVIGATION
+// ══════════════════════════════════════
+function goTo(page, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  if (el) el.classList.add('active');
+}
+
+// ══════════════════════════════════════
+// INIT TODAY
+// ══════════════════════════════════════
+function getDayNumber() {
+  const start = new Date(state.startDate);
+  const now = new Date();
+  const diff = Math.floor((now - start) / (1000*60*60*24));
+  return Math.min(Math.max(diff + 1, 1), 30);
+}
+
+function formatDate(d) {
+  return new Date(d).toLocaleDateString('fr-FR', { day:'numeric', month:'long' });
+}
+
+function initToday() {
+  const dayNum = getDayNumber();
+  const prog = PROGRAM[dayNum - 1];
+  const quote = QUOTES[dayNum % QUOTES.length];
+
+  document.getElementById('day-badge').textContent = `Jour ${dayNum} / 30`;
+  document.getElementById('today-quote').textContent = quote;
+  document.getElementById('today-sub').textContent = `Phase ${prog.phase} · ${prog.title}`;
+  document.getElementById('start-date-display').textContent = formatDate(state.startDate);
+
+  // Progress bar
+  const pct = Math.round(((dayNum-1)/30)*100);
+  document.getElementById('prog-bar').style.width = pct + '%';
+  document.getElementById('prog-pct').textContent = pct + '%';
+  document.getElementById('prog-days').innerHTML = `Démarrée le <span id="start-date-display">${formatDate(state.startDate)}</span>`;
+
+  // Séance card
+  document.getElementById('seance-title').textContent = prog.title;
+  document.getElementById('seance-icon').textContent = prog.icon;
+  document.getElementById('seance-phase').textContent = `Phase ${prog.phase} · Jour ${dayNum}`;
+  document.getElementById('meta-dur').textContent = `⏱ ${prog.dur}`;
+  document.getElementById('meta-focus').textContent = `${prog.icon} ${prog.focus.charAt(0).toUpperCase()+prog.focus.slice(1)}`;
+  document.getElementById('meta-energy').textContent = `💚 Énergie ${prog.energy}`;
+
+  // Checklist
+  renderChecklist(dayNum);
+}
+
+function renderChecklist(dayNum) {
+  const today = new Date().toISOString().split('T')[0];
+  const saved = state.checklists[today] || {};
+  const el = document.getElementById('daily-checklist');
+  el.innerHTML = '';
+  CHECKLIST_ITEMS.forEach(item => {
+    const checked = saved[item.id] || false;
+    const div = document.createElement('div');
+    div.className = 'check-item' + (checked ? ' checked' : '');
+    div.onclick = () => toggleCheck(item.id, div);
+    div.dataset.id = item.id;
+    div.innerHTML = `
+      <div class="check-box">${checked ? '✓' : ''}</div>
+      <span class="check-emoji">${item.emoji}</span>
+      <span class="check-label">${item.label}</span>
+    `;
+    el.appendChild(div);
+  });
+}
+
+function toggleCheck(id, el) {
+  el.classList.toggle('checked');
+  const box = el.querySelector('.check-box');
+  box.textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+function saveChecklist() {
+  const today = new Date().toISOString().split('T')[0];
+  const checked = {};
+  document.querySelectorAll('#daily-checklist .check-item').forEach(el => {
+    checked[el.dataset.id] = el.classList.contains('checked');
+  });
+  state.checklists[today] = checked;
+  saveState(state);
+  showToast('Journée sauvegardée 💚');
+}
+
+// ══════════════════════════════════════
+// SEANCE MODAL
+// ══════════════════════════════════════
+function openSeance(version) {
+  const dayNum = getDayNumber();
+  const prog = PROGRAM[dayNum - 1];
+  const exercises = version === 'short' ? prog.short : version === 'full' ? prog.full : prog.normal;
+  const vLabel = version === 'short' ? '⚡ Version express' : version === 'full' ? '🌟 Version complète' : '✨ Version normale';
+
+  document.getElementById('modal-title').textContent = prog.title;
+  document.getElementById('modal-meta').innerHTML = `
+    <span class="meta-pill green">${vLabel}</span>
+    <span class="meta-pill">${prog.icon} ${prog.focus}</span>
+  `;
+
+  const body = document.getElementById('modal-body');
+  body.innerHTML = `
+    <p style="font-size:13px;color:var(--ink-muted);margin-bottom:14px">Écoute ton corps. Arrête si douleur &gt; 3/10.</p>
+    ${exercises.map((ex,i) => `
+      <div class="exercise-block">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+          <span style="background:var(--sage-dark);color:white;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex-shrink:0">${i+1}</span>
+          <div class="ex-block-name">${ex}</div>
+        </div>
+      </div>
+    `).join('')}
+    <div class="info-box" style="margin-top:14px">
+      <p>✅ <strong>Fin de séance :</strong> 2–3 minutes d'étirements doux ou de respiration. Tu as fait du bien à ton corps.</p>
+    </div>
+    <button class="btn btn-primary btn-full" style="margin-top:14px" onclick="markSeanceDone()">✓ Séance terminée !</button>
+  `;
+  document.getElementById('seance-modal').classList.add('open');
+}
+
+function markSeanceDone() {
+  const today = new Date().toISOString().split('T')[0];
+  if (!state.checklists[today]) state.checklists[today] = {};
+  state.checklists[today]['seance'] = true;
+  saveState(state);
+  renderChecklist(getDayNumber());
+  closeModal();
+  showToast('Bravo ! Séance cochée 💪');
+}
+
+function openMode(mode) {
+  const modes = {
+    tired: { title:'😴 Version fatiguée', exercises:['Respiration diaphragmatique × 10', 'Pelvic tilt très doux × 8', 'Cat-cow × 8', 'Étirement global 5 min', 'Repos si besoin — c\'est OK'] },
+    baby: { title:'👶 Bébé dort — 5 à 10 min', exercises:['Respiration diaphragmatique × 10 (silencieux)', 'Pelvic tilt × 10', 'Glute bridge × 12 (lent)', 'Bird-dog × 6 côté (sol, silencieux)'] },
+    back: { title:'🌸 Douleur de dos', exercises:['Cat-cow très doux × 10', 'Child pose 3 × 40s', 'Rotation thoracique douce × 6', 'Respiration diaphragmatique × 10', 'Aucun exercice si douleur > 3/10 → kiné'] },
+    walk: { title:'🌤 Beau temps — Sortie', exercises:['Balade de 20 à 45 min', 'Rythme confort ou légèrement soutenu', 'Avec le bébé = encore mieux !', 'Hydrate-toi avant et après'] },
+    motivated: { title:'💪 Je suis motivée !', exercises:['Ouvre la version COMPLÈTE de la séance du jour', 'Ou enchaîne 2 blocs d\'exercices', 'Fessiers + cardio step touch 10 min', 'Termine par des étirements complets'] },
+  };
+  const m = modes[mode];
+  document.getElementById('modal-title').textContent = m.title;
+  document.getElementById('modal-meta').innerHTML = '';
+  document.getElementById('modal-body').innerHTML = `
+    ${m.exercises.map((ex,i) => `
+      <div class="exercise-block">
+        <div style="display:flex;gap:8px;align-items:flex-start">
+          <span style="color:var(--sage-dark);font-size:16px;margin-top:2px">→</span>
+          <div class="ex-block-name">${ex}</div>
+        </div>
+      </div>
+    `).join('')}
+    <div class="warning-box" style="margin-top:12px">
+      <p>Toujours écouter ton corps. Même une version mini compte. Même le repos compte.</p>
+    </div>
+  `;
+  document.getElementById('seance-modal').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('seance-modal').classList.remove('open');
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('seance-modal')) closeModal();
+}
+
+// ══════════════════════════════════════
+// PROGRAMME
+// ══════════════════════════════════════
+function initProgram() {
+  // Phase weeks
+  const p1 = document.getElementById('phase1-weeks');
+  const p2 = document.getElementById('phase2-weeks');
+  const p3 = document.getElementById('phase3-weeks');
+  const dayNum = getDayNumber();
+
+  PROGRAM.forEach(day => {
+    const done = day.day < dayNum;
+    const isCurrent = day.day === dayNum;
+    const row = document.createElement('div');
+    row.className = 'week-row';
+    row.innerHTML = `
+      <div class="week-num">${day.day}</div>
+      <div class="week-info">
+        <div class="week-title">${isCurrent ? '▶ ' : ''}${day.title}</div>
+        <div class="week-desc">${day.dur} · Énergie ${day.energy}</div>
+      </div>
+      <div class="week-done">${done ? '✅' : isCurrent ? '👆' : '○'}</div>
+    `;
+    if (day.phase === 1) p1.appendChild(row);
+    else if (day.phase === 2) p2.appendChild(row);
+    else p3.appendChild(row);
+  });
+
+  // Week plan
+  const wp = document.getElementById('week-plan');
+  WEEK_PLAN.forEach(day => {
+    const row = document.createElement('div');
+    row.className = 'day-row';
+    row.innerHTML = `
+      <div class="day-circle future-circle" style="font-size:11px;font-weight:500">${day.day.substring(0,3)}</div>
+      <div class="day-row-info">
+        <div class="day-row-name">${day.focus}</div>
+        <div class="day-row-dur">⚡ ${day.short} · ✨ ${day.full}</div>
+      </div>
+    `;
+    wp.appendChild(row);
+  });
+}
+
+// ══════════════════════════════════════
+// EXERCICES
+// ══════════════════════════════════════
+function initExercises() {
+  renderExercises('all');
+}
+
+function filterExo(cat, btn) {
+  document.querySelectorAll('.filter-pill').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  renderExercises(cat);
+}
+
+function renderExercises(cat) {
+  const list = document.getElementById('exercise-list');
+  list.innerHTML = '';
+  const filtered = cat === 'all' ? EXERCISES : EXERCISES.filter(e => e.cat === cat);
+  filtered.forEach((ex, i) => {
+    const card = document.createElement('div');
+    card.className = 'exo-card';
+    card.innerHTML = `
+      <div class="exo-header" onclick="toggleExo(this)">
+        <div class="exo-cat-dot cat-${ex.cat}"></div>
+        <div class="exo-name">${ex.name}</div>
+        <div class="exo-level">${ex.level}</div>
+        <span style="color:var(--ink-muted);font-size:18px;margin-left:4px" class="exo-arrow">›</span>
+      </div>
+      <div class="exo-body">
+        <div class="exo-section">
+          <div class="exo-section-title">Muscles ciblés</div>
+          <div class="exo-muscles">${ex.muscles.map(m=>`<span class="muscle-tag">${m}</span>`).join('')}</div>
+        </div>
+        <div class="exo-section">
+          <div class="exo-section-title">Pourquoi cet exercice pour toi</div>
+          <p>${ex.why}</p>
+        </div>
+        <div class="exo-section">
+          <div class="exo-section-title">Étapes</div>
+          <div class="exo-steps">${ex.steps.map((s,j)=>`<div class="exo-step"><div class="step-num">${j+1}</div><p>${s}</p></div>`).join('')}</div>
+        </div>
+        <div class="feel-good">
+          <p>✅ <strong>Tu dois ressentir :</strong> ${ex.feel_good}</p>
+        </div>
+        <div class="feel-bad">
+          <p>🛑 <strong>Ne pas ressentir :</strong> ${ex.feel_bad}</p>
+        </div>
+        <div class="exo-section">
+          <div class="exo-section-title">Matériel · Séries · Repos</div>
+          <p>🎒 ${ex.mat} · ${ex.sets} · Repos : ${ex.rest}</p>
+        </div>
+        <div class="exo-section">
+          <div class="exo-section-title">Version plus facile</div>
+          <p>${ex.easier}</p>
+        </div>
+        <div class="exo-section">
+          <div class="exo-section-title">Version plus difficile</div>
+          <p>${ex.harder}</p>
+        </div>
+        <div class="warning-box">
+          <p>⚠️ <strong>Quand éviter :</strong> ${ex.avoid}</p>
+        </div>
+        <div style="height:8px"></div>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function toggleExo(header) {
+  const body = header.nextElementSibling;
+  const arrow = header.querySelector('.exo-arrow');
+  body.classList.toggle('open');
+  arrow.textContent = body.classList.contains('open') ? '˅' : '›';
+}
+
+// ══════════════════════════════════════
+// NUTRITION
+// ══════════════════════════════════════
+function initNutrition() {
+  // Yazio list
+  const yaList = document.getElementById('yazio-list');
+  ['Calories consommées','Protéines (g)','Fibres (g)','Régularité des repas'].forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'check-item';
+    el.innerHTML = `<div class="check-box"></div><span class="check-label">📱 ${item}</span>`;
+    yaList.appendChild(el);
+  });
+
+  // Watch list
+  const wList = document.getElementById('watch-list');
+  ['Pas / jour','FC au repos','Minutes actives','Qualité du sommeil','Niveau de stress','Sessions marche/vélo'].forEach(item => {
+    const el = document.createElement('div');
+    el.className = 'check-item';
+    el.innerHTML = `<div class="check-box"></div><span class="check-label">⌚ ${item}</span>`;
+    wList.appendChild(el);
+  });
+
+  // Steps goals
+  const sg = document.getElementById('steps-goals');
+  const goals = [
+    { label:'Sem. 1–2', goal:5000, target:5000 },
+    { label:'Sem. 3–4', goal:5500, target:7000 },
+    { label:'Sem. 5–8', goal:6500, target:7000 },
+    { label:'Sem. 9–12', goal:7500, target:7500 },
+  ];
+  goals.forEach(g => {
+    const pct = Math.round((g.goal/8000)*100);
+    sg.innerHTML += `
+      <div class="step-week">
+        <div class="step-week-label">${g.label}</div>
+        <div class="step-bar"><div class="step-fill" style="width:${pct}%"></div></div>
+        <div class="step-val">${g.goal.toLocaleString()} pas</div>
+      </div>
+    `;
+  });
+}
+
+// ══════════════════════════════════════
+// PROGRESSION
+// ══════════════════════════════════════
+let currentTab = 'poids';
+
+function switchTab(tab) {
+  currentTab = tab;
+  document.querySelectorAll('.tab-btn').forEach((b,i) => {
+    b.classList.toggle('active', ['poids','mesures','bienetre'][i] === tab);
+  });
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (tab === 'bienetre') renderWellnessForm();
+}
+
+function addWeight() {
+  const val = parseFloat(document.getElementById('weight-input').value);
+  if (!val || val < 30 || val > 200) { showToast('Poids invalide'); return; }
+  state.weights.push({ date: new Date().toISOString().split('T')[0], val });
+  saveState(state);
+  document.getElementById('weight-input').value = '';
+  renderWeightLog();
+  renderWeightChart();
+  showToast('Pesée enregistrée ✓');
+}
+
+function renderWeightLog() {
+  const log = document.getElementById('weight-log');
+  log.innerHTML = '';
+  const recent = [...state.weights].reverse().slice(0, 10);
+  if (!recent.length) return;
+  document.getElementById('weight-chart-empty').style.display = 'none';
+  recent.forEach((w, i) => {
+    const del = document.createElement('div');
+    del.className = 'log-entry';
+    del.innerHTML = `
+      <span class="log-date">${formatDate(w.date)}</span>
+      <span class="log-val">${w.val} kg</span>
+      <span class="log-del" onclick="deleteWeight(${state.weights.length - 1 - i})">×</span>
+    `;
+    log.appendChild(del);
+  });
+}
+
+function deleteWeight(idx) {
+  state.weights.splice(idx, 1);
+  saveState(state);
+  renderWeightLog();
+  renderWeightChart();
+}
+
+function renderWeightChart() {
+  const canvas = document.getElementById('weight-chart');
+  if (!canvas || !state.weights.length) return;
+  const ctx = canvas.getContext('2d');
+  const W = canvas.offsetWidth || 300;
+  const H = 140;
+  canvas.width = W * window.devicePixelRatio;
+  canvas.height = H * window.devicePixelRatio;
+  ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
+  ctx.clearRect(0, 0, W, H);
+
+  const vals = state.weights.map(w => w.val);
+  const min = Math.min(...vals) - 1;
+  const max = Math.max(...vals) + 1;
+  const pad = { t:10, b:20, l:30, r:10 };
+
+  const xScale = i => pad.l + (i / Math.max(vals.length-1,1)) * (W - pad.l - pad.r);
+  const yScale = v => pad.t + (1 - (v - min)/(max - min)) * (H - pad.t - pad.b);
+
+  // Grid
+  ctx.strokeStyle = '#F0EAE0'; ctx.lineWidth = 1;
+  [0.25, 0.5, 0.75].forEach(t => {
+    const y = pad.t + t*(H-pad.t-pad.b);
+    ctx.beginPath(); ctx.moveTo(pad.l, y); ctx.lineTo(W-pad.r, y); ctx.stroke();
+  });
+
+  // Line
+  if (vals.length > 1) {
+    const grad = ctx.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0, '#5C7A58'); grad.addColorStop(1, '#8FA98C');
+    ctx.strokeStyle = grad; ctx.lineWidth = 2.5; ctx.lineJoin = 'round';
+    ctx.beginPath();
+    vals.forEach((v, i) => { i === 0 ? ctx.moveTo(xScale(i), yScale(v)) : ctx.lineTo(xScale(i), yScale(v)); });
+    ctx.stroke();
+
+    // Fill
+    ctx.fillStyle = 'rgba(143,169,140,0.1)';
+    ctx.beginPath();
+    vals.forEach((v, i) => { i === 0 ? ctx.moveTo(xScale(i), yScale(v)) : ctx.lineTo(xScale(i), yScale(v)); });
+    ctx.lineTo(xScale(vals.length-1), H-pad.b);
+    ctx.lineTo(xScale(0), H-pad.b);
+    ctx.fill();
+  }
+
+  // Dots
+  vals.forEach((v, i) => {
+    ctx.fillStyle = '#5C7A58';
+    ctx.beginPath(); ctx.arc(xScale(i), yScale(v), 4, 0, 2*Math.PI); ctx.fill();
+    ctx.fillStyle = 'white';
+    ctx.beginPath(); ctx.arc(xScale(i), yScale(v), 2, 0, 2*Math.PI); ctx.fill();
+  });
+
+  // Labels
+  ctx.fillStyle = '#9C9590'; ctx.font = '11px DM Sans'; ctx.textAlign = 'right';
+  ctx.fillText(max.toFixed(1), pad.l-3, pad.t+4);
+  ctx.fillText(min.toFixed(1), pad.l-3, H-pad.b+4);
+}
+
+function saveMeasures() {
+  const w = parseFloat(document.getElementById('waist-input').value);
+  const h = parseFloat(document.getElementById('hip-input').value);
+  if (!w && !h) { showToast('Saisis au moins une mesure'); return; }
+  state.measures.push({ date: new Date().toISOString().split('T')[0], waist:w||null, hip:h||null });
+  saveState(state);
+  document.getElementById('waist-input').value = '';
+  document.getElementById('hip-input').value = '';
+  renderMeasuresLog();
+  showToast('Mesures enregistrées ✓');
+}
+
+function renderMeasuresLog() {
+  const log = document.getElementById('measures-log');
+  log.innerHTML = '';
+  [...state.measures].reverse().slice(0,8).forEach(m => {
+    const el = document.createElement('div');
+    el.className = 'log-entry';
+    el.innerHTML = `
+      <span class="log-date">${formatDate(m.date)}</span>
+      <span class="log-val">${m.waist ? `Taille: ${m.waist}cm` : ''} ${m.hip ? `Hanches: ${m.hip}cm` : ''}</span>
+    `;
+    log.appendChild(el);
+  });
+}
+
+function renderWellnessForm() {
+  const form = document.getElementById('wellness-form');
+  if (form.children.length) return;
+  const fields = [
+    { label:'⚡ Énergie générale', id:'w_energy' },
+    { label:'🌸 Douleur dos (0=aucune · 5=intense)', id:'w_pain' },
+    { label:'😊 Humeur / Stress', id:'w_mood' },
+    { label:'😴 Qualité du sommeil', id:'w_sleep' },
+    { label:'🏃 Séances faites cette semaine', id:'w_sessions' },
+    { label:'🤱 Allaitement stable ?', id:'w_nursing' },
+  ];
+  fields.forEach(f => {
+    form.innerHTML += `
+      <div class="input-row">
+        <div class="input-label">${f.label}</div>
+        <div class="scale-row">
+          ${[0,1,2,3,4,5].map(n=>`<button class="scale-btn" data-type="${f.id}" onclick="selectScale(this,'${f.id}')">${n}</button>`).join('')}
+        </div>
+      </div>
+    `;
+  });
+}
+
+function saveWellness() {
+  const entry = { date: new Date().toISOString().split('T')[0] };
+  document.querySelectorAll('.scale-btn.selected').forEach(btn => {
+    entry[btn.dataset.type] = parseInt(btn.textContent);
+  });
+  state.wellness.push(entry);
+  saveState(state);
+  renderWellnessLog();
+  showToast('Semaine enregistrée ✓');
+}
+
+function renderWellnessLog() {
+  const log = document.getElementById('wellness-log');
+  if (!log) return;
+  log.innerHTML = '';
+  [...state.wellness].reverse().slice(0,5).forEach(w => {
+    const el = document.createElement('div');
+    el.className = 'log-entry';
+    el.style.flexDirection = 'column';
+    el.style.alignItems = 'flex-start';
+    el.style.gap = '4px';
+    el.innerHTML = `
+      <div class="log-date">${formatDate(w.date)}</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--ink-soft)">
+        ${w.w_energy !== undefined ? `⚡ Énergie: ${w.w_energy}/5` : ''}
+        ${w.w_pain !== undefined ? `🌸 Dos: ${w.w_pain}/5` : ''}
+        ${w.w_mood !== undefined ? `😊 Humeur: ${w.w_mood}/5` : ''}
+        ${w.w_sessions !== undefined ? `🏃 Séances: ${w.w_sessions}` : ''}
+      </div>
+    `;
+    log.appendChild(el);
+  });
+}
+
+// ══════════════════════════════════════
+// JOURNAL
+// ══════════════════════════════════════
+const journalState = { mood: null, allait: null, energy: null, pain: null };
+
+function selectEmoji(btn, type) {
+  const row = btn.parentElement;
+  row.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  journalState[type] = btn.dataset.val;
+}
+
+function selectScale(btn, type) {
+  const row = btn.parentElement;
+  row.querySelectorAll(`[data-type="${type}"]`).forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+  journalState[type] = parseInt(btn.textContent);
+}
+
+function saveJournalEntry() {
+  const notes = document.getElementById('journal-notes').value.trim();
+  const entry = {
+    date: new Date().toISOString(),
+    mood: journalState.mood,
+    energy: journalState.energy,
+    pain: journalState.pain,
+    allait: journalState.allait,
+    notes
+  };
+  state.journal.unshift(entry);
+  if (state.journal.length > 60) state.journal.pop();
+  saveState(state);
+  document.getElementById('journal-notes').value = '';
+  document.querySelectorAll('.emoji-btn, .scale-btn').forEach(b => b.classList.remove('selected'));
+  renderJournalHistory();
+  showToast('Entrée enregistrée 💚');
+}
+
+function renderJournalHistory() {
+  const hist = document.getElementById('journal-history');
+  hist.innerHTML = '';
+  state.journal.slice(0,10).forEach(e => {
+    const d = new Date(e.date);
+    const dateStr = d.toLocaleDateString('fr-FR', { day:'numeric', month:'long', hour:'2-digit', minute:'2-digit' });
+    const div = document.createElement('div');
+    div.className = 'journal-item';
+    div.style.marginBottom = '8px';
+    div.innerHTML = `
+      <div class="journal-item-header">
+        <span class="journal-item-date">${dateStr}</span>
+        <span>${e.mood || ''} ${e.energy !== null ? '⚡'+e.energy : ''}</span>
+      </div>
+      ${e.notes ? `<div class="journal-item-text">${e.notes}</div>` : ''}
+    `;
+    hist.appendChild(div);
+  });
+  if (!state.journal.length) {
+    hist.innerHTML = '<p style="text-align:center;color:var(--ink-muted);font-size:13px;padding:20px">Commence à écrire aujourd\'hui 🌿</p>';
+  }
+}
+
+// ══════════════════════════════════════
+// TOAST
+// ══════════════════════════════════════
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ══════════════════════════════════════
+// INIT
+// ══════════════════════════════════════
+document.addEventListener('DOMContentLoaded', () => {
+  initToday();
+  initProgram();
+  initExercises();
+  initNutrition();
+  renderWeightLog();
+  renderWeightChart();
+  renderMeasuresLog();
+  renderWellnessLog();
+  renderJournalHistory();
+});
+
+// Render chart after fonts load
+window.addEventListener('load', () => { renderWeightChart(); });
+</script>
+</body>
+</html>
