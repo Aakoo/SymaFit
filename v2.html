@@ -1,0 +1,2942 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>MamanFit — Ton Allié Post-Partum & Bien-être</title>
+  
+  <!-- Modern Google Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* ==========================================================================
+       DESIGN SYSTEM & CSS VARIABLES
+       ========================================================================== */
+    :root {
+      --bg-app: #FAF7F2;             /* Crème lin doux */
+      --primary: #607A66;            /* Vert sauge kiné & santé */
+      --primary-light: #EBF0EC;      /* Vert sauge très clair */
+      --primary-dark: #3F5244;       /* Vert forêt profond */
+      --secondary: #C28C74;          /* Terracotta chaleureux motivation */
+      --secondary-light: #F8EDE8;    /* Terracotta très clair */
+      --secondary-dark: #8C563F;     /* Terracotta profond */
+      --text-main: #2E3630;          /* Vert-noir sombre lisible */
+      --text-muted: #626E65;         /* Texte adouci */
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --border-color: rgba(96, 122, 102, 0.12);
+      --shadow-sm: 0 4px 12px rgba(46, 54, 48, 0.03);
+      --shadow-md: 0 12px 28px rgba(46, 54, 48, 0.06);
+      --shadow-lg: 0 20px 40px rgba(46, 54, 48, 0.1);
+      --radius-sm: 10px;
+      --radius-md: 18px;
+      --radius-lg: 26px;
+      --transition: all 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    /* Reset & Base Rules */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #E8E5DF; /* Couleur de fond externe pour centrer l'app sur desktop */
+      color: var(--text-main);
+      line-height: 1.5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Container de l'App - Rendu Mobile-First sur grand écran */
+    .app-container {
+      width: 100%;
+      max-width: 480px; /* Largeur type smartphone */
+      height: 100vh;
+      background-color: var(--bg-app);
+      box-shadow: var(--shadow-lg);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    @media (min-width: 768px) {
+      .app-container {
+        height: 90vh;
+        border-radius: var(--radius-lg);
+        border: 4px solid var(--primary-light);
+      }
+    }
+
+    /* ==========================================================================
+       HEADER & NAVIGATION BAR
+       ========================================================================== */
+    header {
+      background: rgba(250, 247, 242, 0.85);
+      backdrop-filter: blur(12px);
+      padding: 18px 20px 10px 20px;
+      border-bottom: 1px solid var(--border-color);
+      z-index: 10;
+      position: sticky;
+      top: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand-title {
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-title span {
+      font-weight: 300;
+      color: var(--secondary);
+    }
+
+    .header-badge {
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+    }
+
+    /* Zone de défilement principale */
+    .app-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px 18px 90px 18px; /* Marge en bas pour ne pas cacher sous le menu */
+      scroll-behavior: smooth;
+    }
+
+    /* Navigation du bas (Bottom Nav) */
+    .bottom-nav {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 72px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border-color);
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      padding: 0 10px;
+      z-index: 100;
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      width: 60px;
+      height: 100%;
+      font-family: inherit;
+      font-size: 0.68rem;
+      font-weight: 500;
+      transition: var(--transition);
+      gap: 3px;
+    }
+
+    .nav-item svg {
+      width: 22px;
+      height: 22px;
+      stroke: currentColor;
+      stroke-width: 2;
+      fill: none;
+      transition: var(--transition);
+    }
+
+    .nav-item.active {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .nav-item.active svg {
+      stroke: var(--primary);
+      transform: translateY(-2px);
+    }
+
+    /* ==========================================================================
+       GENERAL MODULE STYLING (GLASS CARDS, BUTTONS)
+       ========================================================================== */
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
+      display: block;
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .welcome-card {
+      background: linear-gradient(135deg, var(--primary-light), #FAF7F2);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border-color);
+    }
+
+    .welcome-card h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .welcome-card p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      box-shadow: var(--shadow-sm);
+      padding: 20px;
+      margin-bottom: 20px;
+      transition: var(--transition);
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--primary-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title svg {
+      width: 18px;
+      height: 18px;
+      stroke: var(--primary);
+    }
+
+    /* Sécurité bannière */
+    .safety-banner {
+      background-color: #FDF4F0;
+      border-left: 4px solid var(--secondary);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 20px;
+      font-size: 0.82rem;
+      color: var(--secondary-dark);
+    }
+
+    .safety-banner strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      width: 100%;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .btn-secondary {
+      background-color: var(--secondary);
+      color: white;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--secondary-dark);
+    }
+
+    .btn-light {
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: none;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--primary-light);
+    }
+
+    /* Adaptation buttons group */
+    .adaptation-buttons {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn-adapt {
+      font-size: 0.78rem;
+      padding: 10px 8px;
+      background-color: white;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: var(--transition);
+      font-weight: 500;
+    }
+
+    .btn-adapt.active {
+      background-color: var(--secondary-light);
+      border-color: var(--secondary);
+      color: var(--secondary-dark);
+      font-weight: 600;
+    }
+
+    .btn-adapt svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* ==========================================================================
+       TAB 1: TODAY'S DASHBOARD & CHECKLIST
+       ========================================================================== */
+    .todays-workout {
+      background: linear-gradient(to bottom, #FFFFFF, var(--primary-light));
+      border: 1px solid var(--border-color);
+    }
+
+    .workout-meta {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 10px;
+    }
+
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .workout-duration-toggles {
+      display: flex;
+      background-color: var(--primary-light);
+      padding: 3px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    .btn-toggle-dur {
+      flex: 1;
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 8px 4px;
+      border-radius: 8px;
+      cursor: pointer;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .btn-toggle-dur.active {
+      background-color: white;
+      color: var(--primary-dark);
+      font-weight: 600;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .workout-exercises-mini-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .mini-exercise-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .mini-exercise-card:hover {
+      border-color: var(--primary);
+    }
+
+    .ex-num {
+      width: 24px;
+      height: 24px;
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+
+    .ex-info {
+      flex: 1;
+    }
+
+    .ex-info h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .ex-info p {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+    }
+
+    /* Checklist */
+    .checklist-container {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: white;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      transition: var(--transition);
+    }
+
+    .check-item.completed {
+      background-color: var(--primary-light);
+      border-color: rgba(96, 122, 102, 0.3);
+    }
+
+    .check-checkbox {
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      border: 2px solid var(--primary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .check-checkbox.checked {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    .check-checkbox svg {
+      width: 14px;
+      height: 14px;
+      stroke-width: 3px;
+    }
+
+    .check-details {
+      flex: 1;
+    }
+
+    .check-label {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .check-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .check-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-counter {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background-color: var(--bg-app);
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .btn-counter:active {
+      transform: scale(0.9);
+    }
+
+    .counter-val {
+      font-size: 0.88rem;
+      font-weight: 600;
+      min-width: 28px;
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       TAB 2: 12-WEEK PROGRAM PREVIEW
+       ========================================================================== */
+    .phase-selector {
+      display: flex;
+      background-color: white;
+      border: 1px solid var(--border-color);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 18px;
+    }
+
+    .btn-phase {
+      flex: 1;
+      border: none;
+      background: none;
+      padding: 10px 4px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      cursor: pointer;
+      border-radius: 8px;
+      transition: var(--transition);
+    }
+
+    .btn-phase.active {
+      background-color: var(--primary);
+      color: white;
+      font-weight: 600;
+    }
+
+    .phase-content {
+      display: none;
+    }
+
+    .phase-content.active {
+      display: block;
+    }
+
+    .phase-header {
+      background-color: var(--primary-light);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .phase-header h3 {
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .phase-header p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .week-card {
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      margin-bottom: 12px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .week-card.active {
+      border-color: var(--primary);
+      background-color: var(--primary-light);
+    }
+
+    .week-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .week-card.active .week-title::after {
+      content: "Semaine Actuelle";
+      font-size: 0.65rem;
+      background-color: var(--primary);
+      color: white;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .week-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Typical week outline */
+    .typical-day {
+      display: flex;
+      gap: 12px;
+      border-bottom: 1px dashed var(--border-color);
+      padding: 10px 0;
+    }
+
+    .typical-day:last-child {
+      border-bottom: none;
+    }
+
+    .day-abbr {
+      width: 42px;
+      height: 42px;
+      background-color: var(--secondary-light);
+      color: var(--secondary-dark);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .day-details {
+      flex: 1;
+    }
+
+    .day-details h4 {
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+
+    .day-details p {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       TAB 3: EXERCISE LIBRARY
+       ========================================================================== */
+    .search-filter-bar {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .search-input-wrapper {
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 14px 10px 36px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      font-family: inherit;
+      font-size: 0.88rem;
+      background-color: white;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      stroke: var(--text-muted);
+    }
+
+    .tag-container {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none; /* Hide scrollbar Firefox */
+    }
+
+    .tag-container::-webkit-scrollbar {
+      display: none; /* Hide scrollbar Chrome/Safari */
+    }
+
+    .tag-filter {
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background-color: white;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .tag-filter.active {
+      background-color: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .exercises-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .ex-card {
+      background: white;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .ex-card:hover {
+      border-color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ex-img-placeholder {
+      width: 64px;
+      height: 64px;
+      background-color: var(--primary-light);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--primary);
+    }
+
+    .ex-card-content {
+      flex: 1;
+    }
+
+    .ex-card-tag {
+      font-size: 0.65rem;
+      background-color: var(--secondary-light);
+      color: var(--secondary-dark);
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .ex-card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .ex-card-subtitle {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Modal exercice détaillé */
+    .modal-overlay {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: rgba(46, 54, 48, 0.4);
+      backdrop-filter: blur(4px);
+      z-index: 500;
+      display: none;
+      justify-content: flex-end; /* Fait glisser le modal par le bas */
+      flex-direction: column;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal-content {
+      background-color: var(--bg-app);
+      border-top-left-radius: var(--radius-lg);
+      border-top-right-radius: var(--radius-lg);
+      max-height: 85%;
+      overflow-y: auto;
+      padding: 24px 20px;
+      box-shadow: 0 -10px 40px rgba(0,0,0,0.1);
+      animation: slideUp 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .modal-close {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      border: none;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .modal-meta-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .modal-meta-card {
+      background-color: white;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      font-size: 0.75rem;
+    }
+
+    .modal-meta-card strong {
+      display: block;
+      color: var(--primary-dark);
+    }
+
+    .modal-section-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 14px 0 6px 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .modal-body-text {
+      font-size: 0.82rem;
+      color: var(--text-main);
+      background-color: white;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+    }
+
+    .modal-list {
+      font-size: 0.82rem;
+      padding-left: 20px;
+      margin-bottom: 8px;
+    }
+
+    .danger-alert {
+      background-color: #FDF4F0;
+      border: 1px solid rgba(194, 140, 116, 0.25);
+      border-radius: var(--radius-sm);
+      padding: 10px 14px;
+      color: var(--secondary-dark);
+      font-size: 0.82rem;
+      margin-top: 14px;
+    }
+
+    /* ==========================================================================
+       TAB 4: NUTRITION CALCULATOR & TIPS
+       ========================================================================== */
+    .input-group {
+      margin-bottom: 12px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      color: var(--primary-dark);
+    }
+
+    .input-control {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      font-family: inherit;
+      font-size: 0.88rem;
+      background-color: white;
+    }
+
+    .input-control:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .macros-display {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background-color: var(--primary-light);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      margin-top: 16px;
+      border: 1px solid var(--border-color);
+    }
+
+    .macro-bar-wrapper {
+      margin-bottom: 4px;
+    }
+
+    .macro-info-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .macro-bar-bg {
+      height: 8px;
+      background-color: rgba(255,255,255,0.7);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .macro-bar-fill {
+      height: 100%;
+      border-radius: 4px;
+      transition: var(--transition);
+    }
+
+    .macro-bar-prot { background-color: var(--primary); }
+    .macro-bar-lip { background-color: var(--secondary); }
+    .macro-bar-glu { background-color: #E5A990; }
+
+    .nutrition-recipe {
+      background-color: white;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .recipe-tag {
+      font-size: 0.65rem;
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      padding: 2px 6px;
+      border-radius: 4px;
+      display: inline-block;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .recipe-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .recipe-desc {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* ==========================================================================
+       TAB 5: PROGRESSION & DYNAMIC SVG CHARTS
+       ========================================================================== */
+    .history-chart-wrapper {
+      margin: 16px 0;
+      background-color: white;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      min-height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .svg-chart {
+      width: 100%;
+      height: 160px;
+    }
+
+    .chart-btn-group {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .btn-chart-tab {
+      flex: 1;
+      padding: 6px 4px;
+      font-size: 0.72rem;
+      background-color: white;
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-muted);
+      transition: var(--transition);
+    }
+
+    .btn-chart-tab.active {
+      background-color: var(--primary-light);
+      color: var(--primary-dark);
+      border-color: var(--primary);
+    }
+
+    .log-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .log-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background-color: white;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      font-size: 0.8rem;
+    }
+
+    .log-delete {
+      background: none;
+      border: none;
+      color: #C0392B;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    /* ==========================================================================
+       TAB 6: PRIVATE JOURNAL
+       ========================================================================== */
+    .journal-entry-area {
+      width: 100%;
+      height: 120px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+      background-color: white;
+      resize: none;
+    }
+
+    .journal-entry-area:focus {
+      border-color: var(--primary);
+      outline: none;
+    }
+
+    .journal-history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 16px;
+    }
+
+    .journal-past-card {
+      background-color: white;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      padding: 12px 14px;
+    }
+
+    .journal-past-header {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      border-bottom: 1px dashed var(--border-color);
+      padding-bottom: 4px;
+      margin-bottom: 6px;
+    }
+
+    .journal-past-body {
+      font-size: 0.8rem;
+      white-space: pre-wrap;
+    }
+
+    /* ==========================================================================
+       TAB 7: PROFILE & SETTINGS
+       ========================================================================== */
+    .profile-summary {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 16px;
+    }
+
+    .profile-avatar {
+      width: 54px;
+      height: 54px;
+      background-color: var(--secondary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--secondary-dark);
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .profile-info h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .profile-info p {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* Target grid */
+    .target-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .target-tile {
+      background-color: white;
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      text-align: center;
+    }
+
+    .target-tile-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .target-tile-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="app-container">
+    
+    <!-- BRAND HEADER -->
+    <header>
+      <div class="brand-title">Maman<span>Fit</span></div>
+      <div class="header-badge" id="currentWeekHeader">Semaine 1</div>
+    </header>
+
+    <!-- CONTENT PORT -->
+    <div class="app-content" id="appContent">
+      
+      <!-- ==========================================================================
+           TAB 1: TODAY'S DASHBOARD (DEFAULT ACTIVE)
+           ========================================================================== -->
+      <section id="view-today" class="view-section active">
+        
+        <!-- Welcome banner -->
+        <div class="welcome-card">
+          <h2 id="welcomeTitle">Bon retour, Maman ❤️</h2>
+          <p id="motivationalQuote">"Ton corps a porté la vie, renforçons-le avec respect, un pas après l'autre."</p>
+        </div>
+
+        <!-- Safety brief dynamic reminder -->
+        <div class="safety-banner">
+          <strong>⚠️ Consigne de sécurité physio :</strong>
+          <span>Ne force pas sur ta cicatrice. Si une douleur dépasse 3/10 ou si tu as une lourdeur pelvienne, stoppe immédiatement l'exercice.</span>
+        </div>
+
+        <!-- Quick adaptation actions -->
+        <div class="card">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke-width="2" stroke-linecap="round"/></svg>
+            Comment te sens-tu aujourd'hui ?
+          </h3>
+          <div class="adaptation-buttons">
+            <button class="btn-adapt" id="btnAdaptFatigue" onclick="toggleAdaptation('fatigue')">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" stroke-width="2" stroke-linecap="round"/></svg>
+              Je suis fatiguée
+            </button>
+            <button class="btn-adapt" id="btnAdaptBack" onclick="toggleAdaptation('backpain')">
+              <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-width="2" stroke-linecap="round"/></svg>
+              J'ai mal au dos
+            </button>
+          </div>
+        </div>
+
+        <!-- Workout card of the day -->
+        <div class="card todays-workout">
+          <div class="workout-meta">
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" stroke-width="2"/><path d="M16 2v4M8 2v4M3 10h18" stroke-width="2"/></svg>
+              <span id="workoutDayName">Lundi — Fessiers + Ventre</span>
+            </span>
+            <span class="meta-item">
+              <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2" stroke-width="2"/></svg>
+              <span id="workoutEstTime">30 min</span>
+            </span>
+          </div>
+
+          <div class="workout-duration-toggles">
+            <button class="btn-toggle-dur" id="dur-min" onclick="setWorkoutMode('minimum')">Mini (5-8m)</button>
+            <button class="btn-toggle-dur active" id="dur-normal" onclick="setWorkoutMode('normal')">Normal (15m)</button>
+            <button class="btn-toggle-dur" id="dur-max" onclick="setWorkoutMode('complete')">Complet (30m)</button>
+          </div>
+
+          <h3 class="card-title" style="margin-bottom:6px;" id="workoutFocusTitle">Activation Glutes & Transverse</h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 16px;" id="workoutGoalText">Objectif : Réveiller les fessiers profonds et mobiliser le bas du dos.</p>
+
+          <div class="workout-exercises-mini-list" id="todaysExercisesList">
+            <!-- Populated via Javascript -->
+          </div>
+
+          <button class="btn btn-primary" onclick="markWorkoutDoneToday()" id="btnCompleteWorkout">J'ai fait ma séance ! 🎉</button>
+        </div>
+
+        <!-- Checklist of the day -->
+        <div class="card">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" stroke-width="2" stroke-linecap="round"/></svg>
+            Mes objectifs du jour
+          </h3>
+          
+          <div class="checklist-container">
+            <!-- Séance Faite -->
+            <div class="check-item" id="chk-workout">
+              <div class="check-checkbox" id="cb-workout" onclick="toggleCheckItem('workoutCompleted')"></div>
+              <div class="check-details">
+                <span class="check-label">Séance de sport</span>
+                <p class="check-desc">Faite avec bienveillance.</p>
+              </div>
+            </div>
+
+            <!-- Pas réalisés -->
+            <div class="check-item" id="chk-steps">
+              <div class="check-details">
+                <span class="check-label">Nombre de pas</span>
+                <p class="check-desc" id="stepsGoalLabel">Objectif : 4 500 pas (Watch 7)</p>
+              </div>
+              <div class="check-controls">
+                <button class="btn-counter" onclick="adjustCheckCounter('steps', -500)">-</button>
+                <span class="counter-val" id="val-steps">4000</span>
+                <button class="btn-counter" onclick="adjustCheckCounter('steps', 500)">+</button>
+              </div>
+            </div>
+
+            <!-- Hydratation -->
+            <div class="check-item" id="chk-water">
+              <div class="check-details">
+                <span class="check-label">Eau bu (verres)</span>
+                <p class="check-desc">Objectif : 10 verres (~2.5L Allaitement)</p>
+              </div>
+              <div class="check-controls">
+                <button class="btn-counter" onclick="adjustCheckCounter('water', -1)">-</button>
+                <span class="counter-val" id="val-water">0</span>
+                <button class="btn-counter" onclick="adjustCheckCounter('water', 1)">+</button>
+              </div>
+            </div>
+
+            <!-- Protéines -->
+            <div class="check-item" id="chk-proteins">
+              <div class="check-checkbox" id="cb-proteins" onclick="toggleCheckItem('proteinGoalMet')"></div>
+              <div class="check-details">
+                <span class="check-label">Protéines consommées</span>
+                <p class="check-desc">Cible Yazio atteinte (~95g).</p>
+              </div>
+            </div>
+
+            <!-- Respiration profonde -->
+            <div class="check-item" id="chk-respi">
+              <div class="check-checkbox" id="cb-respi" onclick="toggleCheckItem('respirationDone')"></div>
+              <div class="check-details">
+                <span class="check-label">Respiration Transverse</span>
+                <p class="check-desc">5 min d'expiration ventrale contrôlée.</p>
+              </div>
+            </div>
+
+            <!-- Allaitement OK -->
+            <div class="check-item" id="chk-breastfeed">
+              <div class="check-checkbox" id="cb-breastfeed" onclick="toggleCheckItem('breastfeedingOk')"></div>
+              <div class="check-details">
+                <span class="check-label">Allaitement / Lactation stable</span>
+                <p class="check-desc">Bébé a bien tété, énergie stable.</p>
+              </div>
+            </div>
+
+            <!-- Douleur de Dos -->
+            <div class="check-item" id="chk-backpain">
+              <div class="check-details">
+                <span class="check-label">Douleur de dos (/10)</span>
+                <p class="check-desc">Soliose & tensions cervicales.</p>
+              </div>
+              <div class="check-controls">
+                <button class="btn-counter" onclick="adjustCheckCounter('backpain', -1)">-</button>
+                <span class="counter-val" id="val-backpain">3</span>
+                <button class="btn-counter" onclick="adjustCheckCounter('backpain', 1)">+</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==========================================================================
+           TAB 2: 12-WEEK PROGRAM
+           ========================================================================== -->
+      <section id="view-program" class="view-section">
+        <div class="card">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" stroke-width="2"/><path d="M12 6v6l4 2" stroke-width="2"/></svg>
+            Le Plan 12 Semaines
+          </h3>
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 14px;">
+            Une transformation douce, progressive et durable sans risque de hernie ou d'altération de ton allaitement.
+          </p>
+
+          <div class="phase-selector">
+            <button class="btn-phase active" id="btn-p1" onclick="selectPhase(1)">Phase 1 (S1-2)</button>
+            <button class="btn-phase" id="btn-p2" onclick="selectPhase(2)">Phase 2 (S3-6)</button>
+            <button class="btn-phase" id="btn-p3" onclick="selectPhase(3)">Phase 3 (S7-12)</button>
+          </div>
+
+          <!-- Phase 1 view -->
+          <div class="phase-content active" id="phase-1-content">
+            <div class="phase-header">
+              <h3>Phase 1 : Reconnexion & Sécurité</h3>
+              <p>Objectif : Se réapproprier son transverse, respirer et réveiller les fessiers sans forcer sur le dos.</p>
+            </div>
+            <div class="week-card active" onclick="setCurrentWeek(1)">
+              <div class="week-title"><span>Semaine 1</span></div>
+              <p class="week-desc">Apprentissage de la respiration ventrale, activation du transverse. Séances courtes.</p>
+            </div>
+            <div class="week-card" onclick="setCurrentWeek(2)">
+              <div class="week-title"><span>Semaine 2</span></div>
+              <p class="week-desc">Renforcement postural de base et activation des fessiers isolés (Clamshells).</p>
+            </div>
+          </div>
+
+          <!-- Phase 2 view -->
+          <div class="phase-content" id="phase-2-content">
+            <div class="phase-header">
+              <h3>Phase 2 : Renforcement Doux</h3>
+              <p>Objectif : Augmentation lente de la charge. Travail de stabilité fessier/bassin et dos.</p>
+            </div>
+            <div class="week-card" onclick="setCurrentWeek(3)">
+              <div class="week-title"><span>Semaine 3</span></div>
+              <p class="week-desc">Début des exercices de stabilisation du bassin et pas progressifs à 5 500 pas.</p>
+            </div>
+            <div class="week-card" onclick="setCurrentWeek(4)">
+              <div class="week-title"><span>Semaine 4</span></div>
+              <p class="week-desc">Rowing avec élastique léger et deadbug guidé.</p>
+            </div>
+            <div class="week-card" onclick="setCurrentWeek(5)">
+              <div class="week-title"><span>Semaine 5</span></div>
+              <p class="week-desc">Cardio low-impact, step touches contrôlés.</p>
+            </div>
+            <div class="week-card" onclick="setCurrentWeek(6)">
+              <div class="week-title"><span>Semaine 6</span></div>
+              <p class="week-desc">Évaluation intermédiaire, fessiers toniques avec mini-bandes.</p>
+            </div>
+          </div>
+
+          <!-- Phase 3 view -->
+          <div class="phase-content" id="phase-3-content">
+            <div class="phase-header">
+              <h3>Phase 3 : Transformation Durable</h3>
+              <p>Objectif : Perte de gras via la régularité et des entraînements plus globaux avec résistance.</p>
+            </div>
+            <div class="week-card" onclick="setCurrentWeek(7)">
+              <div class="week-title"><span>Semaine 7</span></div>
+              <p class="week-desc">Intégration d'haltères légers, squats chaise profonds.</p>
+            </div>
+            <div class="week-card" onclick="setCurrentWeek(8)">
+              <div class="week-title"><span>Semaine 8</span></div>
+              <p class="week-desc">RDL (Romanian Deadlift) pour renforcer l'arrière de la cuisse.</p>
+            </div>
+            <div class="week-card" onclick="setCurrentWeek(9)">
+              <div class="week-title"><span>Semaine 9</span></div>
+              <p class="week-desc">Stabilité anti-rotation avancée (Pallof press debout).</p>
+            </div>
+            <div class="week-card" onclick="setCurrentWeek(10)">
+              <div class="week-title"><span>Semaine 10</span></div>
+              <p class="week-desc">Volume d'endurance maximum (7 500 pas réguliers).</p>
+            </div>
+            <div class="week-card" onclick="setCurrentWeek(11)">
+              <div class="week-title"><span>Semaine 11</span></div>
+              <p class="week-desc">Tonification fessiers intense mais sécurisée.</p>
+            </div>
+            <div class="week-card" onclick="setCurrentWeek(12)">
+              <div class="week-title"><span>Semaine 12</span></div>
+              <p class="week-desc">Bilan et autonomie post-partum complète.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Typical Week -->
+        <div class="card">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 19.5A2.5 2.5 0 0 0 6.5 22H20M4 19.5V3.5A2.5 2.5 0 0 1 6.5 1h12.75a.75.75 0 0 1 .75.75V17" stroke-width="2"/></svg>
+            Semaine Type Durable
+          </h3>
+          
+          <div class="typical-day">
+            <div class="day-abbr">LUN</div>
+            <div class="day-details">
+              <h4>Fessiers + Ventre Profond</h4>
+              <p>Activation des fessiers profonds et muscle transverse.</p>
+            </div>
+          </div>
+
+          <div class="typical-day">
+            <div class="day-abbr">MAR</div>
+            <div class="day-details">
+              <h4>Endurance Douce + Mobilité</h4>
+              <p>Marche lente ou vélo d'appartement doux pour le cœur.</p>
+            </div>
+          </div>
+
+          <div class="typical-day">
+            <div class="day-abbr">MER</div>
+            <div class="day-details">
+              <h4>Dos + Posture + Bras</h4>
+              <p>Soulager les tensions de portage et renforcer le haut du dos.</p>
+            </div>
+          </div>
+
+          <div class="typical-day">
+            <div class="day-abbr">JEU</div>
+            <div class="day-details">
+              <h4>Pilates doux / Yoga doux</h4>
+              <p>Respiration, étirement de la colonne (scoliose) et détente.</p>
+            </div>
+          </div>
+
+          <div class="typical-day">
+            <div class="day-abbr">VEN</div>
+            <div class="day-details">
+              <h4>Bas du corps + Fessiers</h4>
+              <p>Renforcement bas du corps sans sauts ni contrainte d'impact.</p>
+            </div>
+          </div>
+
+          <div class="typical-day">
+            <div class="day-abbr">SAM</div>
+            <div class="day-details">
+              <h4>Marche active extérieure</h4>
+              <p>Randonnée légère avec bébé, bol d'air et dépenses caloriques.</p>
+            </div>
+          </div>
+
+          <div class="typical-day">
+            <div class="day-abbr">DIM</div>
+            <div class="day-details">
+              <h4>Reset Physiologique</h4>
+              <p>Étirements de kiné, respiration diaphragmatique profonde.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           TAB 3: EXERCISE LIBRARY
+           ========================================================================== -->
+      <section id="view-exercises" class="view-section">
+        <div class="search-filter-bar">
+          <div class="search-input-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+            <input type="text" class="search-input" id="exerciseSearch" placeholder="Rechercher un exercice..." oninput="filterExercises()">
+          </div>
+          <div class="tag-container" id="categoryTags">
+            <span class="tag-filter active" onclick="filterCategory('tous', this)">Tous</span>
+            <span class="tag-filter" onclick="filterCategory('Ventre profond', this)">Ventre profond</span>
+            <span class="tag-filter" onclick="filterCategory('Fessiers', this)">Fessiers</span>
+            <span class="tag-filter" onclick="filterCategory('Dos', this)">Dos</span>
+            <span class="tag-filter" onclick="filterCategory('Mobilité & Reset', this)">Mobilité & Reset</span>
+            <span class="tag-filter" onclick="filterCategory('Cardio', this)">Cardio doux</span>
+          </div>
+        </div>
+
+        <div class="exercises-list" id="exercisesGrid">
+          <!-- Populated via Javascript -->
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           TAB 4: NUTRITION & CALORIES
+           ========================================================================== -->
+      <section id="view-nutrition" class="view-section">
+        <!-- Interactive target estimator -->
+        <div class="card">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" stroke-width="2"/></svg>
+            Calculateur Spécial SOPK & Allaitement
+          </h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
+            Les régimes drastiques coupent le lait et aggravent le SOPK. Nous cherchons un déficit de 10% maximum.
+          </p>
+
+          <div class="input-group">
+            <label>Poids actuel (kg)</label>
+            <input type="number" step="0.1" class="input-control" id="nutWeight" value="58.7" oninput="calculateDynamicMacros()">
+          </div>
+
+          <div class="input-group">
+            <label>Niveau d'allaitement</label>
+            <select class="input-control" id="nutBreastfeed" onchange="calculateDynamicMacros()">
+              <option value="partiel" selected>Partiel (3-4 tétées par jour - bébé 8 mois)</option>
+              <option value="exclusif">Exclusif (6 tétées ou + par jour)</option>
+              <option value="non">Pas d'allaitement / Sevrage fait</option>
+            </select>
+          </div>
+
+          <div class="macros-display">
+            <div>
+              <div style="font-size:0.95rem; font-weight:700; color:var(--primary-dark);" id="nutCalResult">Cible : 1 600 kcal</div>
+              <div style="font-size:0.75rem; color:var(--text-muted);">Perte de gras progressive compatible allaitement.</div>
+            </div>
+
+            <!-- Protein Bar -->
+            <div class="macro-bar-wrapper">
+              <div class="macro-info-row">
+                <span>🍗 Protéines (Presse muscle & lait)</span>
+                <span id="nutProtText">95g (380 kcal)</span>
+              </div>
+              <div class="macro-bar-bg">
+                <div class="macro-bar-fill macro-bar-prot" style="width: 25%"></div>
+              </div>
+            </div>
+
+            <!-- Lipids Bar -->
+            <div class="macro-bar-wrapper">
+              <div class="macro-info-row">
+                <span>🥑 Lipides (Équilibre SOPK)</span>
+                <span id="nutLipText">60g (540 kcal)</span>
+              </div>
+              <div class="macro-bar-bg">
+                <div class="macro-bar-fill macro-bar-lip" style="width: 33%"></div>
+              </div>
+            </div>
+
+            <!-- Carbohydrates Bar -->
+            <div class="macro-bar-wrapper">
+              <div class="macro-info-row">
+                <span>🌾 Glucides (Index Glycémique Bas)</span>
+                <span id="nutGluText">170g (680 kcal)</span>
+              </div>
+              <div class="macro-bar-bg">
+                <div class="macro-bar-fill macro-bar-glu" style="width: 42%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Safe advice and messages -->
+        <div class="card">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-width="2"/></svg>
+            Charte Nutritionnelle Physio-SOPK
+          </h3>
+          <ul class="modal-list" style="font-size: 0.8rem; line-height: 1.6;">
+            <li><strong>Zéro famine :</strong> Ne descends jamais en dessous de 1 500 kcal en allaitant sous peine de crash hormonal.</li>
+            <li><strong>Gestion du SOPK :</strong> Privilégie les glucides riches en fibres pour réguler l'insuline (riz complet, lentilles, avoine).</li>
+            <li><strong>Hydratation :</strong> Bois à chaque fois que tu allaites (l'eau constitue 88% du lait maternel).</li>
+            <li><strong>Règle d'or :</strong> Si ta fatigue augmente ou ta lactation baisse, remonte tes calories de 150 kcal.</li>
+          </ul>
+        </div>
+
+        <!-- Recipe cards -->
+        <div class="card">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2" stroke-width="2"/></svg>
+            Idées de Repas Post-Partum & SOPK
+          </h3>
+
+          <div class="nutrition-recipe">
+            <span class="recipe-tag">Petit-déjeuner compatible SOPK</span>
+            <div class="recipe-title">Porridge d'Avoine & Protéine Douce</div>
+            <p class="recipe-desc">40g flocons d'avoine, 150ml lait d'amande sans sucre, 1 cuillère de graine de chia, 10g de purée d'amande complète et une poignée de myrtilles (anti-inflammatoires, IG très bas).</p>
+          </div>
+
+          <div class="nutrition-recipe">
+            <span class="recipe-tag">Collation spéciale Allaitement</span>
+            <div class="recipe-title">Energy Balls Flocons-Amandes</div>
+            <p class="recipe-desc">Mixe 3 dattes, 40g de flocons d'avoine, 20g d'amandes, et 1 cuillère de miel. Fais-en des boules à consommer 30 minutes avant de nourrir bébé pour une énergie constante.</p>
+          </div>
+
+          <div class="nutrition-recipe">
+            <span class="recipe-tag">Dîner familial simple</span>
+            <div class="recipe-title">Saumon Vapeur & Quinoa Brocolis</div>
+            <p class="recipe-desc">120g de pavé de saumon cuit à basse température, 100g de quinoa cuit, brocolis arrosés d'un filet d'huile d'olive et de citron. Riche en Oméga-3 indispensables pour bébé et anti-inflammatoire.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           TAB 5: PROGRESSION & DYNAMIC SVG CHARTS
+           ========================================================================== -->
+      <section id="view-progress" class="view-section">
+        
+        <div class="card">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6" stroke-width="2" stroke-linecap="round"/></svg>
+            Mon Évolution
+          </h3>
+          <p style="font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px;">
+            La balance connectée n'est qu'une tendance. L'affinement de la taille (transverse renforcé) et ton niveau de douleur de dos sont de vrais indicateurs.
+          </p>
+
+          <div class="chart-btn-group">
+            <button class="btn-chart-tab active" id="btn-chart-weight" onclick="switchChartTab('weight')">Poids (kg)</button>
+            <button class="btn-chart-tab" id="btn-chart-waist" onclick="switchChartTab('waist')">Taille (cm)</button>
+            <button class="btn-chart-tab" id="btn-chart-steps" onclick="switchChartTab('steps')">Pas / Jour</button>
+          </div>
+
+          <div class="history-chart-wrapper">
+            <svg class="svg-chart" id="progressionSvg" viewBox="0 0 400 160">
+              <!-- Rendered via JS -->
+            </svg>
+          </div>
+        </div>
+
+        <!-- Add historical data -->
+        <div class="card">
+          <h3 class="card-title">Ajouter une mesure</h3>
+          
+          <div class="input-group">
+            <label>Poids de la semaine (kg)</label>
+            <input type="number" step="0.1" class="input-control" id="addWeight" placeholder="Ex: 58.7">
+          </div>
+
+          <div class="input-group">
+            <label>Tour de taille (cm)</label>
+            <input type="number" step="0.5" class="input-control" id="addWaist" placeholder="Ex: 78">
+          </div>
+
+          <div class="input-group">
+            <label>Moyenne de pas de la semaine (Samsung Watch)</label>
+            <input type="number" step="100" class="input-control" id="addSteps" placeholder="Ex: 4800">
+          </div>
+
+          <button class="btn btn-outline" onclick="addNewProgressLog()">Enregistrer la semaine 💾</button>
+        </div>
+
+        <!-- Mesures logs history -->
+        <div class="card">
+          <h3 class="card-title">Historique des entrées</h3>
+          <div class="log-list" id="logListHistory">
+            <!-- Populated via Javascript -->
+          </div>
+        </div>
+
+      </section>
+
+      <!-- ==========================================================================
+           TAB 6: PRIVATE JOURNAL
+           ========================================================================== -->
+      <section id="view-journal" class="view-section">
+        <div class="card">
+          <h3 class="card-title">
+            <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z" stroke-width="2"/></svg>
+            Le Journal des Mamans
+          </h3>
+          <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom: 12px;">
+            La charge mentale bloque la perte de poids (cortisol élevé). Écris ici tes ressentis, tes petites victoires ou les nuits difficiles de bébé.
+          </p>
+
+          <textarea class="journal-entry-area" id="journalInput" placeholder="Comment s'est passée ta journée ? Bébé a-t-il bien dormi ? Tu as géré le SOPK ?"></textarea>
+          <button class="btn btn-primary" onclick="saveJournalEntry()">Graver dans mon journal 📝</button>
+
+          <h3 class="card-title" style="margin-top: 24px;">Mes notes passées</h3>
+          <div class="journal-history-list" id="journalHistory">
+            <!-- Populated via Javascript -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==========================================================================
+           TAB 7: PROFILE & SETTINGS
+           ========================================================================== -->
+      <section id="view-settings" class="view-section">
+        
+        <div class="card">
+          <div class="profile-summary">
+            <div class="profile-avatar">🤱</div>
+            <div class="profile-info">
+              <h3 id="profName">Maman active (34 ans)</h3>
+              <p>Bébé 8 mois | 2 Césariennes | SOPK</p>
+            </div>
+          </div>
+
+          <div class="target-grid">
+            <div class="target-tile">
+              <div class="target-tile-val" id="tileWeight">58,7 kg</div>
+              <div class="target-tile-label">Poids Actuel</div>
+            </div>
+            <div class="target-tile">
+              <div class="target-tile-val">53,0 kg</div>
+              <div class="target-tile-label">Cible Durable (3 mois)</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Paramètres</h3>
+          
+          <div class="input-group">
+            <label>Ton prénom</label>
+            <input type="text" class="input-control" id="profInputName" value="Julie" oninput="updateProfileName()">
+          </div>
+
+          <div class="input-group">
+            <label>Semaine actuelle du programme</label>
+            <select class="input-control" id="profInputWeek" onchange="updateProfileWeek()">
+              <!-- Options 1 to 12 generated via JS -->
+            </select>
+          </div>
+
+          <button class="btn btn-outline" style="margin-top: 10px;" onclick="resetLocalStorage()">Réinitialiser mes données ⚠️</button>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">Pourquoi ma taille s'affine sans crunch ?</h3>
+          <p style="font-size: 0.8rem; line-height: 1.6; color: var(--text-main);">
+            Le ventre plat en post-partum n'est pas uniquement une question de graisse. Vos muscles transverses (la gaine naturelle du corps) se sont relâchés pendant la grossesse. En les renforçant via des exercices posturaux et respiratoires ciblés, le ventre rentre naturellement et soutient enfin vos lombaires, atténuant ainsi votre douleur liée à la scoliose.
+          </p>
+        </div>
+
+      </section>
+
+    </div>
+
+    <!-- PERSISTENT BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" onclick="switchTab('today', this)">
+        <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/></svg>
+        Aujourd'hui
+      </button>
+      <button class="nav-item" onclick="switchTab('program', this)">
+        <svg viewBox="0 0 24 24"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v6l4 2"/></svg>
+        Programme
+      </button>
+      <button class="nav-item" onclick="switchTab('exercises', this)">
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+        Exercices
+      </button>
+      <button class="nav-item" onclick="switchTab('nutrition', this)">
+        <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+        Nutrition
+      </button>
+      <button class="nav-item" onclick="switchTab('progress', this)">
+        <svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6" stroke-width="2" stroke-linecap="round"/></svg>
+        Progrès
+      </button>
+      <button class="nav-item" onclick="switchTab('settings', this)">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Profil
+      </button>
+    </nav>
+
+    <!-- EXERCISE VIEW DRAWER MODAL -->
+    <div class="modal-overlay" id="exerciseModal" onclick="closeExerciseModal()">
+      <div class="modal-content" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <div>
+            <span class="ex-card-tag" id="mdTag">Ventre profond</span>
+            <h2 class="modal-title" id="mdTitle">Respiration Diaphragmatique</h2>
+          </div>
+          <button class="modal-close" onclick="closeExerciseModal()">×</button>
+        </div>
+
+        <div class="modal-meta-row">
+          <div class="modal-meta-card">
+            <strong>🎯 Cible musculaire :</strong>
+            <span id="mdTarget">Muscle Transverse & Plancher Pelvien</span>
+          </div>
+          <div class="modal-meta-card">
+            <strong>⚙️ Matériel requis :</strong>
+            <span id="mdEquipment">Tapis de sol uniquement</span>
+          </div>
+        </div>
+
+        <div class="modal-section-title">🧐 Pourquoi cet exercice est fait pour toi :</div>
+        <p class="modal-body-text" id="mdWhy">C'est la clé de voûte de la rééducation de ton transverse. Il t'apprend à resserrer ta sangle abdominale de bas en haut sans pousser tes organes vers le bas, protégeant ainsi ta cicatrice de césarienne.</p>
+
+        <div class="modal-section-title">🏃 Comment faire (Étape par Étape) :</div>
+        <ol class="modal-list" id="mdSteps">
+          <!-- Filled via JS -->
+        </ol>
+
+        <div class="modal-section-title">🌬️ Respiration Physio :</div>
+        <p class="modal-body-text" id="mdBreathing">Inspire par le nez en gonflant doucement le ventre. Expire par la bouche comme dans une paille en rentrant le bas du ventre (du pubis vers le nombril), puis verrouille le périnée.</p>
+
+        <div class="modal-section-title">👍 Ce que tu dois ressentir :</div>
+        <p class="modal-body-text" id="mdFeel">Une contraction douce et profonde comme une ceinture qui se resserre tout autour de ta taille.</p>
+
+        <div class="danger-alert">
+          <strong>⚠️ Avertissement de sécurité :</strong>
+          <span id="mdAvoid">Stoppe immédiatement si tu ressens une brûlure vive à ta cicatrice de césarienne ou une sensation de pesanteur dans le bas-ventre.</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ==========================================================================
+       JAVASCRIPT LOGIC & STATE MANAGEMENT
+       ========================================================================== -->
+  <script>
+    /* ==========================================================================
+       1. DATA DEFINITIONS (EXERCISES, WEEKS, PROGRAMS)
+       ========================================================================== */
+    const exercisesDatabase = {
+      "respi-dia": {
+        name: "Respiration Diaphragmatique",
+        category: "Ventre profond",
+        target: "Transverse & Plancher Pelvien",
+        why: "Réactive la synergie indispensable entre ton diaphragme et ton périnée après tes deux grossesses et césariennes. C'est l'exercice de base absolu.",
+        equipment: "Tapis",
+        steps: [
+          "Allonge-toi sur le dos, genoux pliés, pieds à plat sur le sol.",
+          "Pose une main sur ta poitrine et l'autre sur ton bas-ventre.",
+          "Inspire doucement par le nez en laissant le bas de ton ventre se gonfler naturellement (sans forcer). Ta main sur le ventre doit monter légèrement, celle sur ta poitrine reste stable.",
+          "Expire lentement par la bouche entrouverte, comme si tu soufflais à travers une paille fine. Rentre doucement ton bas-ventre, du pubis vers le nombril."
+        ],
+        breathing: "Inspire en relâchant les tensions (3 secondes), expire en gainant doucement le bas du ventre de bas en haut (6 secondes). Ne bloque jamais ta respiration.",
+        feel: "Une sensation de détente globale et un resserrement très profond et doux sous ton nombril.",
+        notFeel: "Aucune poussée vers le bas. Tu ne dois pas forcer avec les fesses ou plaquer brutalement le dos au sol.",
+        errors: "Gonfler uniquement le haut de la poitrine, bloquer l'expiration ou pousser le ventre vers le haut en expirant.",
+        easier: "Fais-le allongée sur le côté en chien de fusil, plus facile pour isoler le ventre.",
+        harder: "Assise sur ton ballon de yoga, en maintenant le dos bien droit (autogradissement).",
+        avoid: "Jamais de contre-indication, c'est l'exercice de récupération ultime.",
+        dosage: "3 séries de 8 respirations lentes. Récupération : 30 secondes."
+      },
+      "exp-transverse": {
+        name: "Expiration + Engagement Transverse",
+        category: "Ventre profond",
+        target: "Transverse profond & Posture",
+        why: "Renforce la sangle abdominale profonde pour offrir un ventre plus plat de façon fonctionnelle sans aggraver ta scoliose légère.",
+        equipment: "Tapis",
+        steps: [
+          "Installe-toi à quatre pattes (dos neutre, épaules au-dessus des poignets, hanches au-dessus des genoux).",
+          "Laisse ton ventre se relâcher complètement vers le sol pendant l'inspiration par le nez.",
+          "À l'expiration par la bouche, aspire activement ton nombril vers la colonne vertébrale, comme si tu voulais boutonner un jean trop serré.",
+          "Maintiens la contraction 3 secondes à la fin de l'expiration sans bloquer ton souffle."
+        ],
+        breathing: "Inspire relâche, expire et aspire le ventre de bas en haut.",
+        feel: "Une tension profonde sous les muscles superficiels du ventre, comme un corset naturel.",
+        notFeel: "Aucune cambrure ou arrondissement exagéré du dos. Les vertèbres ne bougent pas.",
+        errors: "Arrondir le dos (faire le chat) pour compenser le manque de force du ventre.",
+        easier: "Fais-le allongée sur le dos en pelvic tilt léger.",
+        harder: "Dead bug simplifié.",
+        avoid: "Douleur lombaire aiguë.",
+        dosage: "3 séries de 6 expirations contrôlées. Maintien : 3-5 secondes."
+      },
+      "heel-taps": {
+        name: "Heel Taps Alternés",
+        category: "Ventre profond",
+        target: "Transverse inférieur & Bas-ventre",
+        why: "Travaille le bas des abdominaux de façon excentrique très douce, respectant ta double cicatrice de césarienne.",
+        equipment: "Tapis",
+        steps: [
+          "Allonge-toi sur le dos, ramène tes jambes en chaise renversée (genoux à 90° au-dessus des hanches).",
+          "Gaine ton transverse (nombril légèrement aspiré).",
+          "Descends lentement un talon vers le sol en gardant le genou plié à 90°.",
+          "Effleure le sol avec le talon, puis remonte la jambe grâce au bas de ton ventre en expirant. Alterne de côté."
+        ],
+        breathing: "Inspire en descendant le talon, expire en le remontant vers la position de départ.",
+        feel: "Une contraction localisée dans le bas du ventre, sous le nombril.",
+        notFeel: "Ton dos ne doit jamais se cambrer lors de la descente du pied. Si c'est le cas, ne touche pas le sol.",
+        errors: "Laisser le bas du dos se décoller du tapis, descendre le pied trop vite.",
+        easier: "Garde un pied posé à plat au sol pendant que l'autre fait les taps.",
+        harder: " Dead bug complet avec extension de la jambe plus basse.",
+        avoid: "Si tu constates que ton ventre se bombe en forme de pointe (diastasis non contrôlé).",
+        dosage: "2 séries de 8 répétitions de chaque côté. Lent."
+      },
+      "pelvic-tilt": {
+        name: "Bascule du Bassin (Pelvic Tilt)",
+        category: "Mobilité & Reset",
+        target: "Mobilité lombaire, Bassin, Dos",
+        why: "Soulage immédiatement les tensions accumulées dans le bas du dos à cause de ta scoliose légère et du portage répété du bébé.",
+        equipment: "Tapis",
+        steps: [
+          "Allonge-toi sur le dos, genoux fléchis, bras le long du corps.",
+          "À l'inspiration, cambre très légèrement le bas du dos pour créer un petit espace sous tes lombaires.",
+          "À l'expiration, bascule ton bassin pour plaquer doucement tes lombaires sur le tapis en contractant le bas du ventre."
+        ],
+        breathing: "Inspire pour cambrer légèrement, expire pour plaquer le dos.",
+        feel: "Un massage relaxant des vertèbres lombaires et un éveil en douceur du bassin.",
+        notFeel: "Aucune douleur lombaire vive. La bascule doit être fluide et indolore.",
+        errors: "Lever les fesses du sol (ce n'est pas un pont fessier).",
+        easier: "Fais-le debout, le dos plaqué contre un mur.",
+        harder: "Glute bridge.",
+        avoid: "Douleur supérieure à 3/10.",
+        dosage: "3 séries de 10 bascules lentes. Idéal le soir pour relâcher le dos."
+      },
+      "glute-bridge": {
+        name: "Pont Fessier Classique",
+        category: "Fessiers",
+        target: "Grand fessier & Stabilité lombaire",
+        why: "Renforce les fessiers pour stabiliser ton bassin et décharger tes lombaires fatiguées par ta scoliose.",
+        equipment: "Tapis",
+        steps: [
+          "Allonge-toi sur le dos, genoux pliés, pieds à plat sur le sol à largeur de hanches.",
+          "Engage ton transverse puis pousse sur tes talons pour monter tes hanches vers le ciel.",
+          "Aligne genoux, hanches et épaules. Serre fort les fessiers en haut pendant 1 seconde.",
+          "Redescends lentement sans poser complètement les fesses au sol."
+        ],
+        breathing: "Expire en montant le bassin, inspire en redescendant sous contrôle.",
+        feel: "Une brûlure ciblée dans les fesses et l'arrière des cuisses.",
+        notFeel: "Aucune tension excessive dans le bas du dos en haut du mouvement.",
+        errors: "Monter trop haut en cambrant le dos, ce qui pince les vertèbres lombaires.",
+        easier: "Monte le bassin à mi-hauteur seulement.",
+        harder: "Place une mini-bande élastique juste au-dessus de tes genoux.",
+        avoid: "Douleur au niveau du pubis ou de la cicatrice.",
+        dosage: "3 séries de 12 répétitions. Récupération : 45 secondes."
+      },
+      "clamshell": {
+        name: "Le Coquillage (Clamshell)",
+        category: "Fessiers",
+        target: "Moyen fessier & Stabilité bassin",
+        why: "Muscle stabilisateur clé du bassin. Essentiel pour soulager le mal de dos chronique et améliorer ta posture.",
+        equipment: "Tapis",
+        steps: [
+          "Allonge-toi sur le côté gauche, tête posée sur ton bras gauche ou un coussin.",
+          "Plie tes genoux à 90° et aligne tes talons avec tes fesses.",
+          "En gardant tes talons collés l'un contre l'autre, ouvre ton genou droit vers le ciel comme un coquillage qui s'ouvre.",
+          "Referme lentement sans basculer ton bassin vers l'arrière."
+        ],
+        breathing: "Expire à l'ouverture, inspire en retenant la descente.",
+        feel: "Une contraction intense sur le côté de la fesse supérieure.",
+        notFeel: "Aucun pincement dans la hanche ou dans le bas du dos.",
+        errors: "Laisser la hanche supérieure rouler vers l'arrière pour tricher sur l'ouverture.",
+        easier: "Diminue l'angle d'ouverture du genou.",
+        harder: "Ajoute une mini-bande légère au-dessus des genoux.",
+        avoid: "Douleur de hanche aiguë.",
+        dosage: "3 séries de 15 répétitions par côté. Lent."
+      },
+      "cat-cow": {
+        name: "Chat-Vache (Cat-Cow)",
+        category: "Dos",
+        target: "Mobilité de la colonne & Soulagement dos",
+        why: "Assouplit en douceur les tensions musculaires liées à ta scoliose légère et redonne de la mobilité à ta colonne.",
+        equipment: "Tapis",
+        steps: [
+          "Installe-toi à quatre pattes, aligne épaules/poignets et hanches/genoux.",
+          "Inspire en laissant doucement ton dos se creuser très légèrement (ne force pas) et lève la tête vers l'avant.",
+          "Expire en poussant sur tes mains pour arrondir le dos (comme un chat), rentre la tête et regarde ton nombril."
+        ],
+        breathing: "Inspire dos creux fluide, expire dos rond maximal sans forcer.",
+        feel: "Une sensation d'étirement et de libération des vertèbres.",
+        notFeel: "Aucune douleur lombaire aiguë lors du creusement.",
+        errors: "Mouvements brusques ou forcer exagérément sur l'extension.",
+        easier: "Fais-le assise sur ton ballon de yoga, plus doux pour les poignets.",
+        harder: "Pas de version plus dure nécessaire, c'est un étirement de reset.",
+        avoid: "Douleur vive ou vertige.",
+        dosage: "10 allers-retours lents. À faire dès que tu as des tensions."
+      },
+      "child-pose": {
+        name: "Posture de l'Enfant Modifiée",
+        category: "Mobilité & Reset",
+        target: "Détente lombaire, Colonne & Épaules",
+        why: "Une posture de repos absolue qui permet d'étirer le dos doucement en laissant de la place pour ton ventre post-partum.",
+        equipment: "Tapis",
+        steps: [
+          "À quatre pattes, écarte tes genoux de la largeur du tapis et garde tes gros orteils collés.",
+          "Envoie tes fesses sur tes talons, puis allonge tes bras vers l'avant sur le sol.",
+          "Dépose ton front sur le sol (ou sur un coussin s'il ne touche pas) et relâche tout ton corps."
+        ],
+        breathing: "Prends de grandes inspirations en gonflant le dos, expire en enfonçant ton bassin vers le sol.",
+        feel: "Un étirement doux le long de la colonne et dans les épaules.",
+        notFeel: "Aucun écrasement désagréable ou douleur de genou.",
+        errors: "Vouloir absolument toucher le sol si le bassin manque de souplesse.",
+        easier: "Glisse ton grand ballon de yoga sous ta poitrine pour reposer ton buste dessus.",
+        harder: "Pas nécessaire.",
+        avoid: "Douleur vive au genou ou reflux gastrique.",
+        dosage: "Maintien de 1 à 2 minutes en respirant calmement."
+      },
+      "row-band": {
+        name: "Tirage Élastique Assis (Rowing)",
+        category: "Dos",
+        target: "Haut du dos (Rhomboïdes) & Posture",
+        why: "Contrecarre l'attitude enroulée vers l'avant causée par l'allaitement et le portage de bébé. Ouvre la poitrine.",
+        equipment: "Élastique",
+        steps: [
+          "Assieds-toi au sol, jambes tendues ou légèrement pliées devant toi.",
+          "Passe l'élastique autour de tes pieds et saisis les extrémités avec tes mains.",
+          "Garde le dos bien droit. Tire tes coudes vers l'arrière en serrant fermement tes omoplates l'une contre l'autre.",
+          "Relâche doucement vers l'avant."
+        ],
+        breathing: "Expire en tirant les coudes, inspire en allongeant les bras.",
+        feel: "Une contraction musculaire agréable entre tes deux omoplates.",
+        notFeel: "Les épaules ne doivent pas monter vers les oreilles (trapèzes supérieurs).",
+        errors: "S'affaisser vers l'arrière pendant le tirage.",
+        easier: "Prends un élastique plus souple ou plie plus les genoux.",
+        harder: "Bloque 2 secondes en contraction maximale.",
+        avoid: "Douleur d'épaule aiguë.",
+        dosage: "3 séries de 12 répétitions. Récupération : 45 secondes."
+      },
+      "squat-chair": {
+        name: "Squat vers Chaise (Box Squat)",
+        category: "Fessiers",
+        target: "Quadriceps, Grand fessier & Stabilité",
+        why: "Apprend à squatter en toute sécurité en protégeant les genoux et le bas du dos grâce au repère de la chaise.",
+        equipment: "Chaise",
+        steps: [
+          "Debout devant une chaise stable, pieds écartés de la largeur des épaules.",
+          "Engage ton transverse, envoie tes fesses vers l'arrière comme pour t'asseoir.",
+          "Effleure à peine l'assise de la chaise avec tes fesses (ne t'assieds pas complètement).",
+          "Repousse sur tes talons pour remonter en position debout en serrant les fessiers."
+        ],
+        breathing: "Inspire à la descente, expire à la montée.",
+        feel: "Travail des cuisses et des fesses.",
+        notFeel: "Aucune douleur ou picotement dans les genoux ou le bas du dos.",
+        errors: "Laisser les genoux rentrer vers l'intérieur à la descente.",
+        easier: "Sit-to-stand (assieds-toi complètement entre chaque répétition).",
+        harder: "Fais le squat sans la chaise, ou ajoute une mini-bande autour des cuisses.",
+        avoid: "Douleur cicatrice ou lourdeur pelvienne.",
+        dosage: "3 séries de 10 répétitions. Récupération : 1 minute."
+      },
+      "cardio-step": {
+        name: "Step Touch sans Saut",
+        category: "Cardio",
+        target: "Endurance douce & Coordination",
+        why: "Augmente ton endurance de façon douce et ludique sans aucun impact néfaste sur ton plancher pelvien post-césarienne.",
+        equipment: "Aucun",
+        steps: [
+          "Debout, pieds serrés, bras relâchés.",
+          "Fais un pas vers la droite avec ton pied droit, puis ramène ton pied gauche contre le droit en tapotant le sol.",
+          "Fais la même chose vers la gauche. Ajoute un mouvement de bras fluide pour augmenter la dépense d'énergie."
+        ],
+        breathing: "Respire régulièrement et à ton rythme. Ne te mets pas en apnée.",
+        feel: "Une élévation douce de ta fréquence cardiaque et un réchauffement corporel.",
+        notFeel: "Aucun impact ou vibration dans le périnée.",
+        errors: "Vouloir aller trop vite et perdre l'équilibre.",
+        easier: "Fais des pas plus petits et garde les bras le long du corps.",
+        harder: "Fléchis un peu plus les genoux pour solliciter davantage les cuisses.",
+        avoid: "Vertige ou essoufflement trop prononcé.",
+        dosage: "3 séries de 1 minute. Récupération : 30 secondes entre les séries."
+      }
+    };
+
+    const programWeeks = {
+      1: {
+        phase: 1,
+        title: "Semaine 1 — Reconnexion",
+        focus: "Transverse & Mobilité",
+        desc: "Apprends à réengager tes muscles profonds sans contrainte.",
+        workouts: {
+          "Lundi": ["respi-dia", "pelvic-tilt", "clamshell"],
+          "Mardi": ["cardio-step", "child-pose"],
+          "Mercredi": ["respi-dia", "row-band", "cat-cow"],
+          "Jeudi": ["child-pose", "pelvic-tilt"],
+          "Vendredi": ["respi-dia", "glute-bridge", "clamshell"],
+          "Samedi": ["cardio-step"],
+          "Dimanche": ["child-pose", "cat-cow"]
+        }
+      },
+      2: {
+        phase: 1,
+        title: "Semaine 2 — Sécurité",
+        focus: "Posture & Fessiers isolés",
+        desc: "On consolide l'activation fessière et la respiration.",
+        workouts: {
+          "Lundi": ["respi-dia", "exp-transverse", "clamshell"],
+          "Mardi": ["cardio-step", "child-pose"],
+          "Mercredi": ["exp-transverse", "row-band", "cat-cow"],
+          "Jeudi": ["child-pose", "pelvic-tilt"],
+          "Vendredi": ["respi-dia", "glute-bridge", "squat-chair"],
+          "Samedi": ["cardio-step", "child-pose"],
+          "Dimanche": ["child-pose", "pelvic-tilt"]
+        }
+      },
+      3: {
+        phase: 2,
+        title: "Semaine 3 — Renforcement postural",
+        focus: "Bassin & Dos",
+        desc: "Progression lente, introduction du squat sécurisé.",
+        workouts: {
+          "Lundi": ["exp-transverse", "glute-bridge", "clamshell"],
+          "Mardi": ["cardio-step", "pelvic-tilt"],
+          "Mercredi": ["exp-transverse", "row-band", "squat-chair"],
+          "Jeudi": ["child-pose", "cat-cow"],
+          "Vendredi": ["heel-taps", "glute-bridge", "squat-chair"],
+          "Samedi": ["cardio-step", "child-pose"],
+          "Dimanche": ["child-pose", "pelvic-tilt"]
+        }
+      },
+      // Generate default schedules for other weeks for completeness
+    };
+
+    // Fill in other weeks dynamically if not specified to avoid empty states
+    for (let w = 4; w <= 12; w++) {
+      let ph = w <= 6 ? 2 : 3;
+      programWeeks[w] = {
+        phase: ph,
+        title: `Semaine ${w} — ${ph === 2 ? 'Renforcement doux' : 'Transformation durable'}`,
+        focus: ph === 2 ? "Fessiers & Alignement" : "Recomposition & Résistance",
+        desc: ph === 2 ? "Volume musculaire modéré et endurance progressive." : "Intégration d'élastiques ou petits haltères et pas accrus.",
+        workouts: {
+          "Lundi": ["exp-transverse", "glute-bridge", "clamshell", "squat-chair"],
+          "Mardi": ["cardio-step", "child-pose", "pelvic-tilt"],
+          "Mercredi": ["exp-transverse", "row-band", "squat-chair", "cat-cow"],
+          "Jeudi": ["child-pose", "pelvic-tilt"],
+          "Vendredi": ["heel-taps", "glute-bridge", "clamshell", "squat-chair"],
+          "Samedi": ["cardio-step", "child-pose"],
+          "Dimanche": ["child-pose", "cat-cow", "pelvic-tilt"]
+        }
+      };
+    }
+
+    const dayNames = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+
+    /* ==========================================================================
+       2. APPLICATION STATE & LOCALSTORAGE SYNC
+       ========================================================================== */
+    let appState = {
+      user: {
+        name: "Julie",
+        currentWeek: 1,
+        weightTarget: 53.0
+      },
+      currentPhaseTab: 1,
+      currentChartTab: 'weight',
+      workoutMode: 'normal', // 'minimum', 'normal', 'complete'
+      activeAdaptations: {
+        fatigue: false,
+        backpain: false
+      },
+      dailyLogs: {}, // key: YYYY-MM-DD
+      progressionHistory: [
+        { week: 1, weight: 58.7, waist: 78.0, steps: 4200 },
+        { week: 2, weight: 58.3, waist: 77.2, steps: 4600 },
+        { week: 3, weight: 57.9, waist: 76.8, steps: 4900 }
+      ],
+      journalEntries: [
+        { date: "24/05/2026", text: "Première journée sur l'application. Je me sens motivée ! J'ai bien respiré avec la méthode du transverse lors de la tétée de bébé ce matin." }
+      ]
+    };
+
+    function loadStateFromStorage() {
+      const stored = localStorage.getItem('mamanfit_state');
+      if (stored) {
+        try {
+          appState = JSON.parse(stored);
+        } catch(e) {
+          console.error("Error parsing stored state", e);
+        }
+      } else {
+        saveStateToStorage();
+      }
+    }
+
+    function saveStateToStorage() {
+      localStorage.setItem('mamanfit_state', JSON.stringify(appState));
+    }
+
+    function getTodayKey() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function initTodayLog() {
+      const key = getTodayKey();
+      if (!appState.dailyLogs[key]) {
+        appState.dailyLogs[key] = {
+          workoutCompleted: false,
+          steps: 4000,
+          water: 0,
+          proteinGoalMet: false,
+          respirationDone: false,
+          breastfeedingOk: false,
+          backpain: 3,
+          sleep: 7,
+          humeur: "bien"
+        };
+      }
+    }
+
+    /* ==========================================================================
+       3. NAVIGATION & TABS CONTROL
+       ========================================================================== */
+    function switchTab(tabId, navBtn) {
+      // Toggle nav buttons
+      document.querySelectorAll('.nav-item').forEach(btn => btn.classList.remove('active'));
+      if (navBtn) {
+        navBtn.classList.add('active');
+      }
+
+      // Toggle views
+      document.querySelectorAll('.view-section').forEach(view => view.classList.remove('active'));
+      const activeView = document.getElementById('view-' + tabId);
+      if (activeView) activeView.classList.add('active');
+
+      // Specific view initiations
+      if (tabId === 'progress') {
+        renderProgressionChart();
+        renderProgressionHistoryList();
+      } else if (tabId === 'today') {
+        renderTodayWorkout();
+        renderTodayChecklist();
+      } else if (tabId === 'exercises') {
+        renderExercisesList();
+      } else if (tabId === 'journal') {
+        renderJournalHistory();
+      }
+    }
+
+    /* ==========================================================================
+       4. DASHBOARD & CHECKLIST (TAB 1)
+       ========================================================================== */
+    function toggleAdaptation(type) {
+      appState.activeAdaptations[type] = !appState.activeAdaptations[type];
+      
+      const btn = document.getElementById(type === 'fatigue' ? 'btnAdaptFatigue' : 'btnAdaptBack');
+      if (appState.activeAdaptations[type]) {
+        btn.classList.add('active');
+      } else {
+        btn.classList.remove('active');
+      }
+
+      saveStateToStorage();
+      renderTodayWorkout(); // Re-render workout based on adaptations
+    }
+
+    function setWorkoutMode(mode) {
+      appState.workoutMode = mode;
+      document.querySelectorAll('.btn-toggle-dur').forEach(b => b.classList.remove('active'));
+      document.getElementById('dur-' + (mode === 'minimum' ? 'min' : mode === 'normal' ? 'normal' : 'max')).classList.add('active');
+      
+      saveStateToStorage();
+      renderTodayWorkout();
+    }
+
+    function renderTodayWorkout() {
+      const today = new Date();
+      const dayName = dayNames[today.getDay()];
+      const weekNum = appState.user.currentWeek;
+      
+      // Update header
+      document.getElementById('currentWeekHeader').innerText = `Semaine ${weekNum}`;
+      document.getElementById('workoutDayName').innerText = `${dayName} — Programme`;
+
+      const weekData = programWeeks[weekNum] || programWeeks[1];
+      let exerciseKeys = weekData.workouts[dayName] || ["respi-dia", "child-pose"];
+      
+      let title = "Renforcement postural";
+      let desc = "Travail en douceur et alignement.";
+      let time = "20 min";
+
+      // 1. Check adaptations first (Urgence kiné/maman)
+      if (appState.activeAdaptations.fatigue) {
+        title = "🔋 Récupération Douce (Mode Fatiguée)";
+        desc = "Aujourd'hui on recharge les batteries. Respiration uniquement.";
+        exerciseKeys = ["respi-dia", "child-pose"];
+        time = "8 min";
+      } else if (appState.activeAdaptations.backpain) {
+        title = "🩹 Soulagement Scoliosis & Dos";
+        desc = "Spécial tensions accumulées. Soulageons tes lombaires.";
+        exerciseKeys = ["cat-cow", "child-pose", "pelvic-tilt"];
+        time = "10 min";
+      } else {
+        // Normal workflow
+        if (appState.workoutMode === 'minimum') {
+          exerciseKeys = [exerciseKeys[0], exerciseKeys[1] || "child-pose"];
+          time = "5-8 min";
+          desc = "Même 5 minutes comptent pour garder le rythme !";
+        } else if (appState.workoutMode === 'complete') {
+          // Add extra recovery stretch for complete
+          exerciseKeys = [...exerciseKeys, "child-pose"];
+          time = "30-40 min";
+          desc = "Version complète pour les journées de grande énergie.";
+        }
+      }
+
+      document.getElementById('workoutFocusTitle').innerText = title;
+      document.getElementById('workoutGoalText').innerText = desc;
+      document.getElementById('workoutEstTime').innerText = time;
+
+      // Populate list
+      const container = document.getElementById('todaysExercisesList');
+      container.innerHTML = '';
+
+      exerciseKeys.forEach((key, index) => {
+        const ex = exercisesDatabase[key];
+        if (ex) {
+          const card = document.createElement('div');
+          card.className = 'mini-exercise-card';
+          card.onclick = () => openExerciseModal(key);
+          card.innerHTML = `
+            <div class="ex-num">${index + 1}</div>
+            <div class="ex-info">
+              <h4>${ex.name}</h4>
+              <p>${ex.target} — ${ex.dosage}</p>
+            </div>
+            <svg viewBox="0 0 24 24" style="width:16px; height:16px; stroke:var(--primary); fill:none; stroke-width:2;"><path d="M9 5l7 7-7 7"/></svg>
+          `;
+          container.appendChild(card);
+        }
+      });
+
+      // Update button state if already completed
+      const todayKey = getTodayKey();
+      const completed = appState.dailyLogs[todayKey]?.workoutCompleted || false;
+      const btn = document.getElementById('btnCompleteWorkout');
+      if (completed) {
+        btn.innerText = "Séance Validée ! 👍";
+        btn.className = "btn btn-secondary";
+      } else {
+        btn.innerText = "J'ai fait ma séance ! 🎉";
+        btn.className = "btn btn-primary";
+      }
+    }
+
+    function markWorkoutDoneToday() {
+      const todayKey = getTodayKey();
+      initTodayLog();
+      
+      appState.dailyLogs[todayKey].workoutCompleted = true;
+      saveStateToStorage();
+      renderTodayWorkout();
+      renderTodayChecklist();
+    }
+
+    function renderTodayChecklist() {
+      const todayKey = getTodayKey();
+      initTodayLog();
+      const log = appState.dailyLogs[todayKey];
+
+      // Update Checklist classes & values
+      toggleCheckItemUI('workout', log.workoutCompleted);
+      toggleCheckItemUI('proteins', log.proteinGoalMet);
+      toggleCheckItemUI('respi', log.respirationDone);
+      toggleCheckItemUI('breastfeed', log.breastfeedingOk);
+
+      document.getElementById('val-steps').innerText = log.steps;
+      document.getElementById('val-water').innerText = log.water;
+      document.getElementById('val-backpain').innerText = log.backpain + " / 10";
+
+      // Dynamic step goal display based on current week
+      const week = appState.user.currentWeek;
+      let targetSteps = 4500;
+      if (week >= 3 && week <= 4) targetSteps = 5500;
+      else if (week >= 5 && week <= 8) targetSteps = 6500;
+      else if (week >= 9) targetSteps = 7500;
+      
+      document.getElementById('stepsGoalLabel').innerText = `Objectif de pas : ${targetSteps} pas (Watch 7)`;
+      
+      // Auto success coloring
+      if (log.steps >= targetSteps) {
+        document.getElementById('chk-steps').classList.add('completed');
+      } else {
+        document.getElementById('chk-steps').classList.remove('completed');
+      }
+
+      if (log.water >= 10) {
+        document.getElementById('chk-water').classList.add('completed');
+      } else {
+        document.getElementById('chk-water').classList.remove('completed');
+      }
+    }
+
+    function toggleCheckItemUI(id, isChecked) {
+      const card = document.getElementById('chk-' + id);
+      const cb = document.getElementById('cb-' + id);
+      
+      if (isChecked) {
+        card.classList.add('completed');
+        cb.classList.add('checked');
+        cb.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M20 6L9 17l-5-5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      } else {
+        card.classList.remove('completed');
+        cb.classList.remove('checked');
+        cb.innerHTML = '';
+      }
+    }
+
+    function toggleCheckItem(field) {
+      const todayKey = getTodayKey();
+      initTodayLog();
+      
+      appState.dailyLogs[todayKey][field] = !appState.dailyLogs[todayKey][field];
+      saveStateToStorage();
+      renderTodayChecklist();
+      renderTodayWorkout();
+    }
+
+    function adjustCheckCounter(field, amount) {
+      const todayKey = getTodayKey();
+      initTodayLog();
+      
+      if (field === 'steps') {
+        appState.dailyLogs[todayKey].steps = Math.max(0, appState.dailyLogs[todayKey].steps + amount);
+      } else if (field === 'water') {
+        appState.dailyLogs[todayKey].water = Math.max(0, appState.dailyLogs[todayKey].water + amount);
+      } else if (field === 'backpain') {
+        appState.dailyLogs[todayKey].backpain = Math.max(0, Math.min(10, appState.dailyLogs[todayKey].backpain + amount));
+      }
+
+      saveStateToStorage();
+      renderTodayChecklist();
+    }
+
+    /* ==========================================================================
+       5. 12-WEEK PROGRAM PREVIEW (TAB 2)
+       ========================================================================== */
+    function selectPhase(phaseNum) {
+      appState.currentPhaseTab = phaseNum;
+      
+      document.querySelectorAll('.btn-phase').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-p' + phaseNum).classList.add('active');
+
+      document.querySelectorAll('.phase-content').forEach(c => c.classList.remove('active'));
+      document.getElementById(`phase-${phaseNum}-content`).classList.add('active');
+    }
+
+    function setCurrentWeek(weekNum) {
+      appState.user.currentWeek = weekNum;
+      saveStateToStorage();
+      
+      // Update UI active week representation
+      document.querySelectorAll('.week-card').forEach(card => card.classList.remove('active'));
+      
+      // Find and mark active
+      document.getElementById('currentWeekHeader').innerText = `Semaine ${weekNum}`;
+      
+      // Auto open phase
+      let targetPhase = 1;
+      if (weekNum >= 3 && weekNum <= 6) targetPhase = 2;
+      else if (weekNum >= 7) targetPhase = 3;
+      selectPhase(targetPhase);
+      
+      // Re-trigger layout
+      renderTodayWorkout();
+      renderTodayChecklist();
+      
+      // Highlight current selected card
+      const allCards = document.querySelectorAll('.week-card');
+      allCards.forEach(c => {
+        if (c.innerText.includes(`Semaine ${weekNum}`)) {
+          c.classList.add('active');
+        }
+      });
+    }
+
+    /* ==========================================================================
+       6. EXERCISE LIBRARY (TAB 3) & MODAL
+       ========================================================================== */
+    let currentCategoryFilter = 'tous';
+
+    function renderExercisesList() {
+      const grid = document.getElementById('exercisesGrid');
+      grid.innerHTML = '';
+
+      Object.keys(exercisesDatabase).forEach(key => {
+        const ex = exercisesDatabase[key];
+        
+        // Filter match
+        const catMatch = currentCategoryFilter === 'tous' || ex.category === currentCategoryFilter;
+        const searchVal = document.getElementById('exerciseSearch').value.toLowerCase();
+        const searchMatch = ex.name.toLowerCase().includes(searchVal) || ex.target.toLowerCase().includes(searchVal);
+
+        if (catMatch && searchMatch) {
+          const card = document.createElement('div');
+          card.className = 'ex-card';
+          card.onclick = () => openExerciseModal(key);
+          card.innerHTML = `
+            <div class="ex-img-placeholder">
+              <svg viewBox="0 0 24 24" style="width:28px; height:28px; stroke:currentColor; fill:none; stroke-width:1.5;"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+            </div>
+            <div class="ex-card-content">
+              <span class="ex-card-tag">${ex.category}</span>
+              <h4 class="ex-card-title">${ex.name}</h4>
+              <p class="ex-card-subtitle">🎯 ${ex.target} — ⚙️ ${ex.equipment}</p>
+            </div>
+          `;
+          grid.appendChild(card);
+        }
+      });
+    }
+
+    function filterCategory(cat, btn) {
+      currentCategoryFilter = cat;
+      document.querySelectorAll('.tag-filter').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      renderExercisesList();
+    }
+
+    function filterExercises() {
+      renderExercisesList();
+    }
+
+    function openExerciseModal(key) {
+      const ex = exercisesDatabase[key];
+      if (!ex) return;
+
+      document.getElementById('mdTitle').innerText = ex.name;
+      document.getElementById('mdTag').innerText = ex.category;
+      document.getElementById('mdTarget').innerText = ex.target;
+      document.getElementById('mdEquipment').innerText = ex.equipment;
+      document.getElementById('mdWhy').innerText = ex.why;
+      
+      const stepsList = document.getElementById('mdSteps');
+      stepsList.innerHTML = '';
+      ex.steps.forEach(step => {
+        const li = document.createElement('li');
+        li.innerText = step;
+        stepsList.appendChild(li);
+      });
+
+      document.getElementById('mdBreathing').innerText = ex.breathing;
+      document.getElementById('mdFeel').innerText = ex.feel;
+      document.getElementById('mdAvoid').innerText = `Évite si : ${ex.avoid} | Attention à ne pas ressentir : ${ex.notFeel}`;
+
+      document.getElementById('exerciseModal').classList.add('active');
+    }
+
+    function closeExerciseModal() {
+      document.getElementById('exerciseModal').classList.remove('active');
+    }
+
+    /* ==========================================================================
+       7. NUTRITION LIVE UPDATES (TAB 4)
+       ========================================================================== */
+    function calculateDynamicMacros() {
+      const weight = parseFloat(document.getElementById('nutWeight').value) || 58.7;
+      const breastfeeding = document.getElementById('nutBreastfeed').value;
+
+      // Mifflin-St Jeor BMR
+      const bmr = 10 * weight + 6.25 * 153 - 5 * 34 - 161; // 1m53 & 34 ans constants
+      
+      // TDEE base (sedentary factor 1.25)
+      let tdee = bmr * 1.25;
+
+      // Breastfeeding margin
+      if (breastfeeding === 'partiel') {
+        tdee += 300;
+      } else if (breastfeeding === 'exclusif') {
+        tdee += 500;
+      }
+
+      // Safe deficit of 10%
+      const targetCalories = Math.round(tdee * 0.9);
+
+      // Macros calculations
+      const proteinsG = Math.round(weight * 1.6); // 1.6g/kg
+      const lipidsG = Math.round(weight * 1.0);  // 1.0g/kg
+      
+      const proteinsKcal = proteinsG * 4;
+      const lipidsKcal = lipidsG * 9;
+      const carbsKcal = targetCalories - (proteinsKcal + lipidsKcal);
+      const carbsG = Math.round(carbsKcal / 4);
+
+      // Render macros UI
+      document.getElementById('nutCalResult').innerText = `Cible calorique sécurisée : ${targetCalories} kcal / jour`;
+      document.getElementById('nutProtText').innerText = `${proteinsG}g (${proteinsKcal} kcal)`;
+      document.getElementById('nutLipText').innerText = `${lipidsG}g (${lipidsKcal} kcal)`;
+      document.getElementById('nutGluText').innerText = `${carbsG}g (${carbsKcal} kcal)`;
+      
+      // Update horizontal gauges
+      const totalG = proteinsG + lipidsG + carbsG;
+      document.querySelector('.macro-bar-prot').style.width = (proteinsG / totalG * 100) + '%';
+      document.querySelector('.macro-bar-lip').style.width = (lipidsG / totalG * 100) + '%';
+      document.querySelector('.macro-bar-glu').style.width = (carbsG / totalG * 100) + '%';
+    }
+
+    /* ==========================================================================
+       8. PROGRESSION & CUSTOM SVG GRAPHS (TAB 5)
+       ========================================================================== */
+    function switchChartTab(type) {
+      appState.currentChartTab = type;
+      
+      document.querySelectorAll('.btn-chart-tab').forEach(b => b.classList.remove('active'));
+      document.getElementById('btn-chart-' + type).classList.add('active');
+
+      renderProgressionChart();
+    }
+
+    function renderProgressionChart() {
+      const svg = document.getElementById('progressionSvg');
+      svg.innerHTML = '';
+
+      const data = appState.progressionHistory;
+      if (data.length < 2) {
+        svg.innerHTML = `<text x="200" y="80" text-anchor="middle" font-size="12" fill="var(--text-muted)">Pas assez de données. Ajoute au moins 2 semaines.</text>`;
+        return;
+      }
+
+      const activeField = appState.currentChartTab; // 'weight', 'waist', 'steps'
+      const values = data.map(d => d[activeField]);
+      const minVal = Math.min(...values) * 0.98;
+      const maxVal = Math.max(...values) * 1.02;
+      const valRange = maxVal - minVal;
+
+      const width = 400;
+      const height = 160;
+      const padding = 30;
+
+      // Draw grid lines
+      const gridG = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      gridG.setAttribute("stroke", "rgba(96, 122, 102, 0.08)");
+      gridG.setAttribute("stroke-width", "1");
+      
+      for (let i = 1; i <= 3; i++) {
+        const y = padding + (height - 2 * padding) * (i / 4);
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", padding);
+        line.setAttribute("y1", y);
+        line.setAttribute("x2", width - padding);
+        line.setAttribute("y2", y);
+        gridG.appendChild(line);
+      }
+      svg.appendChild(gridG);
+
+      // Map coordinates
+      const coords = data.map((d, index) => {
+        const x = padding + (index / (data.length - 1)) * (width - 2 * padding);
+        const y = height - padding - ((d[activeField] - minVal) / valRange) * (height - 2 * padding);
+        return { x, y, label: `S${d.week}`, val: d[activeField] };
+      });
+
+      // Draw line gradient/area
+      const pathArea = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      let areaD = `M ${coords[0].x} ${height - padding}`;
+      coords.forEach(pt => {
+        areaD += ` L ${pt.x} ${pt.y}`;
+      });
+      areaD += ` L ${coords[coords.length - 1].x} ${height - padding} Z`;
+      
+      const gradId = "chartGrad";
+      const grad = document.createElementNS("http://www.w3.org/2000/svg", "linearGradient");
+      grad.setAttribute("id", gradId);
+      grad.setAttribute("x1", "0");
+      grad.setAttribute("y1", "0");
+      grad.setAttribute("x2", "0");
+      grad.setAttribute("y2", "1");
+      
+      const stop1 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+      stop1.setAttribute("offset", "0%");
+      stop1.setAttribute("stop-color", "var(--primary)");
+      stop1.setAttribute("stop-opacity", "0.25");
+      
+      const stop2 = document.createElementNS("http://www.w3.org/2000/svg", "stop");
+      stop2.setAttribute("offset", "100%");
+      stop2.setAttribute("stop-color", "var(--primary)");
+      stop2.setAttribute("stop-opacity", "0.0");
+      
+      grad.appendChild(stop1);
+      grad.appendChild(stop2);
+      svg.appendChild(grad);
+
+      pathArea.setAttribute("d", areaD);
+      pathArea.setAttribute("fill", `url(#${gradId})`);
+      svg.appendChild(pathArea);
+
+      // Draw active line
+      const pathLine = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      let lineD = `M ${coords[0].x} ${coords[0].y}`;
+      for (let i = 1; i < coords.length; i++) {
+        lineD += ` L ${coords[i].x} ${coords[i].y}`;
+      }
+      pathLine.setAttribute("d", lineD);
+      pathLine.setAttribute("fill", "none");
+      pathLine.setAttribute("stroke", "var(--primary)");
+      pathLine.setAttribute("stroke-width", "3");
+      pathLine.setAttribute("stroke-linecap", "round");
+      svg.appendChild(pathLine);
+
+      // Draw dots & labels
+      coords.forEach(pt => {
+        // Dot
+        const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        circle.setAttribute("cx", pt.x);
+        circle.setAttribute("cy", pt.y);
+        circle.setAttribute("r", "5");
+        circle.setAttribute("fill", "white");
+        circle.setAttribute("stroke", "var(--primary)");
+        circle.setAttribute("stroke-width", "2");
+        svg.appendChild(circle);
+
+        // Value text
+        const textVal = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        textVal.setAttribute("x", pt.x);
+        textVal.setAttribute("y", pt.y - 10);
+        textVal.setAttribute("text-anchor", "middle");
+        textVal.setAttribute("font-size", "9");
+        textVal.setAttribute("font-weight", "600");
+        textVal.setAttribute("fill", "var(--text-main)");
+        textVal.textContent = pt.val;
+        svg.appendChild(textVal);
+
+        // Week text
+        const textW = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        textW.setAttribute("x", pt.x);
+        textW.setAttribute("y", height - padding + 15);
+        textW.setAttribute("text-anchor", "middle");
+        textW.setAttribute("font-size", "9");
+        textW.setAttribute("fill", "var(--text-muted)");
+        textW.textContent = pt.label;
+        svg.appendChild(textW);
+      });
+    }
+
+    function renderProgressionHistoryList() {
+      const container = document.getElementById('logListHistory');
+      container.innerHTML = '';
+
+      appState.progressionHistory.slice().reverse().forEach((log, index) => {
+        const item = document.createElement('div');
+        item.className = 'log-item';
+        item.innerHTML = `
+          <div><strong>Semaine ${log.week}</strong> — Poids: ${log.weight} kg | Taille: ${log.waist} cm | Pas: ${log.steps}</div>
+          <button class="log-delete" onclick="deleteProgressLog(${appState.progressionHistory.length - 1 - index})">Supprimer</button>
+        `;
+        container.appendChild(item);
+      });
+    }
+
+    function addNewProgressLog() {
+      const weight = parseFloat(document.getElementById('addWeight').value);
+      const waist = parseFloat(document.getElementById('addWaist').value);
+      const steps = parseInt(document.getElementById('addSteps').value);
+
+      if (isNaN(weight) || isNaN(waist) || isNaN(steps)) {
+        alert("Remplis toutes les cases avec des chiffres valides, Maman ! 🤱");
+        return;
+      }
+
+      const nextWeek = appState.progressionHistory.length + 1;
+      
+      appState.progressionHistory.push({
+        week: nextWeek,
+        weight,
+        waist,
+        steps
+      });
+
+      // Clear forms
+      document.getElementById('addWeight').value = '';
+      document.getElementById('addWaist').value = '';
+      document.getElementById('addSteps').value = '';
+
+      // Update current profile weight tile
+      appState.user.weight = weight;
+      
+      saveStateToStorage();
+      renderProgressionChart();
+      renderProgressionHistoryList();
+      updateProfileDisplay();
+    }
+
+    function deleteProgressLog(index) {
+      if (confirm("Veux-tu vraiment supprimer cette mesure ?")) {
+        appState.progressionHistory.splice(index, 1);
+        saveStateToStorage();
+        renderProgressionChart();
+        renderProgressionHistoryList();
+        updateProfileDisplay();
+      }
+    }
+
+    /* ==========================================================================
+       9. PRIVATE JOURNAL (TAB 6)
+       ========================================================================== */
+    function renderJournalHistory() {
+      const container = document.getElementById('journalHistory');
+      container.innerHTML = '';
+
+      if (appState.journalEntries.length === 0) {
+        container.innerHTML = `<p style="font-size:0.8rem; color:var(--text-muted); text-align:center;">Ton journal est vide. Prends 1 minute pour toi.</p>`;
+        return;
+      }
+
+      appState.journalEntries.slice().reverse().forEach(entry => {
+        const card = document.createElement('div');
+        card.className = 'journal-past-card';
+        card.innerHTML = `
+          <div class="journal-past-header">
+            <span>📅 ${entry.date}</span>
+          </div>
+          <p class="journal-past-body">${entry.text}</p>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function saveJournalEntry() {
+      const input = document.getElementById('journalInput');
+      const val = input.value.trim();
+
+      if (!val) return;
+
+      const d = new Date();
+      const dateStr = `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth()+1).padStart(2, '0')}/${d.getFullYear()}`;
+
+      appState.journalEntries.push({
+        date: dateStr,
+        text: val
+      });
+
+      input.value = '';
+      saveStateToStorage();
+      renderJournalHistory();
+    }
+
+    /* ==========================================================================
+       10. PROFILE & SETTINGS (TAB 7)
+       ========================================================================== */
+    function updateProfileDisplay() {
+      document.getElementById('profName').innerText = `${appState.user.name} (34 ans)`;
+      
+      // Update weight tile
+      const lastWeight = appState.progressionHistory.length > 0 ? 
+                         appState.progressionHistory[appState.progressionHistory.length - 1].weight : 58.7;
+      document.getElementById('tileWeight').innerText = `${lastWeight} kg`;
+      
+      // Dropdowns
+      const select = document.getElementById('profInputWeek');
+      select.innerHTML = '';
+      for (let i = 1; i <= 12; i++) {
+        const opt = document.createElement('option');
+        opt.value = i;
+        opt.innerText = `Semaine ${i}`;
+        if (i === appState.user.currentWeek) {
+          opt.selected = true;
+        }
+        select.appendChild(opt);
+      }
+    }
+
+    function updateProfileName() {
+      appState.user.name = document.getElementById('profInputName').value.trim() || "Julie";
+      saveStateToStorage();
+      document.getElementById('welcomeTitle').innerText = `Bon retour, ${appState.user.name} ❤️`;
+      updateProfileDisplay();
+    }
+
+    function updateProfileWeek() {
+      const week = parseInt(document.getElementById('profInputWeek').value) || 1;
+      setCurrentWeek(week);
+    }
+
+    function resetLocalStorage() {
+      if (confirm("Attention Maman ! Cela va effacer tout ton historique de poids, tes pas et ton journal intime. Valider ?")) {
+        localStorage.removeItem('mamanfit_state');
+        location.reload();
+      }
+    }
+
+    /* ==========================================================================
+       11. INITIALIZATION
+       ========================================================================== */
+    window.addEventListener('load', () => {
+      loadStateFromStorage();
+      initTodayLog();
+      
+      // Setup dynamic UI components
+      calculateDynamicMacros();
+      updateProfileDisplay();
+      
+      // Load current tab
+      switchTab('today', document.querySelector('.nav-item'));
+      document.getElementById('profInputName').value = appState.user.name;
+    });
+  </script>
+
+</body>
+</html>
